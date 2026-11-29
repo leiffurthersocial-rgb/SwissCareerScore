@@ -5,8 +5,8 @@
   "name": {
     "en": "Truck driver",
     "de": "Lastwagenführer/in (Strassentransportfachmann/-frau)",
-    "fr": null,
-    "it": null
+    "fr": "Conducteurs de poids lourds et de camions",
+    "it": "Conducenti di mezzi pesanti e camion"
   },
   "codes": {
     "isco08": "8332",

@@ -5,8 +5,8 @@
   "name": {
     "en": "Farmer",
     "de": "Landwirt/in",
-    "fr": null,
-    "it": null
+    "fr": "Agriculteur / Agricultrice",
+    "it": "Agricoltore / Agricoltrice"
   },
   "codes": {
     "isco08": "6130",

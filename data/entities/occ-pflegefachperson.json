@@ -5,8 +5,8 @@
   "name": {
     "en": "Registered nurse",
     "de": "Pflegefachfrau/Pflegefachmann",
-    "fr": null,
-    "it": null
+    "fr": "Infirmiers",
+    "it": "Infermieri"
   },
   "codes": {
     "isco08": "2221",

@@ -5,8 +5,8 @@
   "name": {
     "en": "Physiotherapist",
     "de": "Physiotherapeut/in",
-    "fr": null,
-    "it": null
+    "fr": "Physiothérapeute",
+    "it": "Fisioterapista"
   },
   "codes": {
     "isco08": "2264",

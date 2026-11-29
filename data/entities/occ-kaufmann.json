@@ -5,8 +5,8 @@
   "name": {
     "en": "Commercial employee / office clerk",
     "de": "Kaufmann/Kauffrau",
-    "fr": null,
-    "it": null
+    "fr": "Employés de bureau, fonctions générales",
+    "it": "Personale di ufficio con compiti generali"
   },
   "codes": {
     "isco08": "4110",

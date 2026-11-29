@@ -5,8 +5,8 @@
   "name": {
     "en": "Medical practice assistant (MPA)",
     "de": "Medizinische/r Praxisassistent/in",
-    "fr": null,
-    "it": null
+    "fr": "Assistants médicaux",
+    "it": "Assistenti medici"
   },
   "codes": {
     "isco08": "3256",

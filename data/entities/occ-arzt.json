@@ -5,8 +5,8 @@
   "name": {
     "en": "Physician",
     "de": "Ärztin/Arzt",
-    "fr": null,
-    "it": null
+    "fr": "Médecins généralistes",
+    "it": "Medici generici"
   },
   "codes": {
     "isco08": "2211",

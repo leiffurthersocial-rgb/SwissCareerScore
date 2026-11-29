@@ -5,8 +5,8 @@
   "name": {
     "en": "Cook",
     "de": "Köchin/Koch",
-    "fr": null,
-    "it": null
+    "fr": "Cuisiniers",
+    "it": "Cuochi"
   },
   "codes": {
     "isco08": "5120",

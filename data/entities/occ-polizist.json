@@ -5,8 +5,8 @@
   "name": {
     "en": "Police officer",
     "de": "Polizist/in",
-    "fr": null,
-    "it": null
+    "fr": "Agent de police / Agente de police",
+    "it": "Agente di polizia"
   },
   "codes": {
     "isco08": "5412",
