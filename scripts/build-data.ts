@@ -37,9 +37,9 @@ const EXPERT_URL = `${METHODOLOGY_URL}#13-expert-judgment-layer`;
 const expert = new Map<string, Record<string, number | null>>();
 for (const line of readFileSync(path.join(ROOT, "data", "inputs", "expert-occupations.tsv"), "utf8").split("\n")) {
   if (!line.trim() || line.startsWith("#") || line.startsWith("code\t")) continue;
-  const [code, pay, remote, wlb, demand, aiv, note] = line.split("\t");
+  const [code, pay, remote, wlb, demand, aiv, unemp, note] = line.split("\t");
   const n = (x: string) => (x === "-" || x === undefined ? null : Number(x));
-  expert.set(code, { payMid: n(pay), remote: n(remote), wlb: n(wlb), demand: n(demand), ai: n(aiv), note: note as unknown as number });
+  expert.set(code, { payMid: n(pay), remote: n(remote), wlb: n(wlb), demand: n(demand), ai: n(aiv), unemp: n(unemp), note: note as unknown as number });
 }
 
 // Higher-education catalogue with per-programme estimates (data/inputs/higher-ed-programmes.json)
@@ -333,6 +333,7 @@ function occupationOwnInputs(e: EntityFile): Inputs {
     add("wlbExpert", ex("wlb", "index 0–100", "Work-life balance (expert estimate)"));
     add("demandExpert", ex("demand", "% firms", "Recruiting difficulty / shortage (expert estimate)"));
     add("aiExpert", ex("ai", "index 0–100", "AI/automation exposure (expert estimate)"));
+    add("unemploymentExpert", ex("unemp", "%", "Registered unemployment rate (expert estimate)"));
   }
   return out;
 }
@@ -341,7 +342,7 @@ function occupationOwnInputs(e: EntityFile): Inputs {
 const own = new Map<string, Inputs>();
 for (const e of entities) own.set(e.id, e.kind === "occupation" ? occupationOwnInputs(e) : educationOwnInputs(e));
 
-const OUTCOME_INPUTS: InputId[] = ["payMidExpert", "teleworkExpert", "wlbExpert", "demandExpert", "aiExpert", "payEntry", "payMid", "paySenior", "payP25", "payP75", "payP90", "unemploymentRate", "aiExposure", "nightWork", "mobility", "regionalUbiquity"];
+const OUTCOME_INPUTS: InputId[] = ["payMidExpert", "unemploymentExpert", "teleworkExpert", "wlbExpert", "demandExpert", "aiExpert", "payEntry", "payMid", "paySenior", "payP25", "payP75", "payP90", "unemploymentRate", "aiExposure", "nightWork", "mobility", "regionalUbiquity"];
 const TRAINING_INPUTS: InputId[] = ["yearsToQualify", "nonCompletion", "entryAccess"];
 
 function inherit(dpIn: DatasetDatapoint, from: string): DatasetDatapoint {

@@ -138,7 +138,7 @@ export const SOURCES: SourceDef[] = [
   {
     id: "expert-occupations",
     publisher: "SwissCareerScore (expert judgment)",
-    title: "Per-occupation expert estimates (pay, remote work, work-life balance, shortage, AI exposure) — data/inputs/expert-occupations.tsv",
+    title: "Per-occupation expert estimates (pay, remote work, work-life balance, shortage, AI exposure, unemployment) — data/inputs/expert-occupations.tsv",
     url: `${METHODOLOGY_URL}#13-expert-judgment-layer`,
     year: 2026,
   },
