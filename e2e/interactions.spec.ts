@@ -82,3 +82,34 @@ test("scoring model controls: scale and flaw penalty are encoded and shown in th
   await page.goto("/en/entity/occ-koch?fp=severe");
   await expect(page.getByRole("rowheader", { name: "Penalty for weak spots" })).toBeVisible();
 });
+
+test("ranking can be sorted by any criterion and direction, kept in the URL", async ({ page }) => {
+  await page.goto("/en");
+  await page.getByRole("combobox", { name: "Sort by" }).selectOption("dim:workLifeBalance");
+  await expect(page).toHaveURL(/so=dim%3AworkLifeBalance/);
+  const first = page.locator("#results li").first();
+  await expect(first.getByText(/^Work-life balance: \d+\/100$/)).toBeVisible();
+  const best = Number((await first.getByText(/^Work-life balance/).textContent())!.match(/(\d+)\/100/)![1]);
+  await page.getByRole("button", { name: /^Descending/ }).click();
+  await expect(page).toHaveURL(/sd=asc/);
+  const worst = Number((await page.locator("#results li").first().getByText(/^Work-life balance/).textContent())!.match(/(\d+)\/100/)![1]);
+  expect(worst).toBeLessThan(best);
+  await page.getByRole("combobox", { name: "Sort by" }).selectOption("name");
+  await expect(page.locator("#results li").first().getByRole("link").first()).toHaveText(/^A/);
+});
+
+test("after-Matura programmes can be sorted by pay, with direction", async ({ page }) => {
+  await page.goto("/en/after-matura");
+  await page.getByRole("combobox", { name: "Sort by" }).selectOption("payMid");
+  await expect(page).toHaveURL(/mo=payMid/);
+  const pay = async (i: number) =>
+    Number(
+      (await page.locator("ol > li").nth(i).locator("div", { hasText: "Pay after 5 years" }).locator("dd").first().textContent())!.replace(/\D/g, ""),
+    );
+  expect(await pay(0)).toBeGreaterThanOrEqual(await pay(1));
+  const top = await pay(0);
+  await page.getByRole("button", { name: /^Descending/ }).click();
+  await expect(page).toHaveURL(/mx=asc/);
+  expect(await pay(0)).toBeLessThan(top);
+  expect(await pay(0)).toBeLessThanOrEqual(await pay(1));
+});

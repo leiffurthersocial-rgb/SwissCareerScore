@@ -24,11 +24,14 @@ import { formatNumber } from "@/lib/format";
 import { catalogue, INSTITUTION_TYPES } from "@/lib/programmes";
 import { cn } from "@/lib/utils";
 import { ActiveFilters, MaturaFilterPanel } from "./filter-panel";
+import { SortControl, type SortGroup } from "@/components/sort/sort-control";
+import { DIMENSION_IDS, type DimensionId } from "@/lib/dimensions";
 import {
   activeCount,
   institutionFilterActive,
   useFilteredProgrammes,
   useMaturaFilters,
+  naturalDir,
 } from "./use-matura-filters";
 
 const { programmes, institutions, groups } = catalogue;
@@ -44,7 +47,13 @@ export function AfterMatura() {
   const { f, update, toggle, reset } = useMaturaFilters();
   const [panelOpen, setPanelOpen] = useState(false);
   const score = (p: Programme) => results.get(p.entity)?.composite ?? null;
-  const rows = useFilteredProgrammes(f, score, results);
+  const rows = useFilteredProgrammes(
+    f,
+    score,
+    (p, d) => results.get(p.entity)?.dimensionScores[d as DimensionId]?.score ?? null,
+    lang,
+    results,
+  );
   const instActive = institutionFilterActive(f);
   const sections =
     f.sort === "field"
@@ -53,6 +62,33 @@ export function AfterMatura() {
           .filter((x) => x.items.length)
       : [{ g: "", items: rows }];
   const n = activeCount(f);
+  const ts = useTranslations("sort");
+  const td = useTranslations("dims");
+  const opt = (id: string, label: string) => ({ id, label, dir: naturalDir(id) });
+  const sortGroups: SortGroup[] = [
+    {
+      label: ts("overall"),
+      options: [opt("field", t("sorts.field")), opt("score", t("sorts.score"))],
+    },
+    {
+      label: ts("facts"),
+      options: [
+        opt("payMid", t("sorts.payMid")),
+        opt("payEntry", t("sorts.payEntry")),
+        opt("unemployment", t("sorts.unemployment")),
+        opt("nonCompletion", t("sorts.nonCompletion")),
+        opt("years", t("sorts.years")),
+        opt("institutions", t("sorts.institutions")),
+        opt("name", ts("name")),
+      ],
+    },
+    {
+      label: ts("dimensions"),
+      options: DIMENSION_IDS.filter((d) => d !== "meaning").map((d) =>
+        opt(`dim:${d}`, td(`${d}.name`)),
+      ),
+    },
+  ];
   const progCount = (code: string) =>
     programmes.filter((p) => p.institutions.includes(code)).length;
 
@@ -147,12 +183,21 @@ export function AfterMatura() {
 
           <div className="min-w-0 space-y-4">
             <ActiveFilters f={f} update={update} toggle={toggle} reset={reset} />
-            <p className="text-sm font-medium" aria-live="polite">
-              {t("results", { count: rows.length })}
-              {instActive ? (
-                <span className="text-muted-foreground font-normal"> · {t("payAtMatching")}</span>
-              ) : null}
-            </p>
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <p className="text-sm font-medium" aria-live="polite">
+                {t("results", { count: rows.length })}
+                {instActive ? (
+                  <span className="text-muted-foreground font-normal"> · {t("payAtMatching")}</span>
+                ) : null}
+              </p>
+              <SortControl
+                id="matura-sort"
+                groups={sortGroups}
+                value={f.sort}
+                dir={f.dir}
+                onChange={(v, d) => update({ sort: v, dir: d })}
+              />
+            </div>
             <p className="text-muted-foreground text-xs">{t("legend")}</p>
             {rows.length ? (
               sections.map((sec) => (

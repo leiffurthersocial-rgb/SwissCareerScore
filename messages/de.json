@@ -437,7 +437,8 @@
       "payEntry": "Einstiegslohn",
       "unemployment": "Tiefste Arbeitslosigkeit",
       "nonCompletion": "Tiefster Studienabbruch",
-      "years": "Kürzeste Dauer"
+      "years": "Kürzeste Dauer",
+      "institutions": "Meiste Hochschulen"
     },
     "typeFilter": "Hochschultyp",
     "types": {
@@ -518,5 +519,20 @@
     "atMatching": "An den {count} passenden Hochschulen",
     "weightsTitle": "Gewichtung anpassen",
     "weightsHelp": "Verändert die Bewertung aller Studiengänge (gleiche Gewichtung wie auf der Ranglisten-Seite)."
+  },
+  "sort": {
+    "label": "Sortieren nach",
+    "overall": "Gesamt",
+    "facts": "Eckdaten",
+    "dimensions": "Einzelnes Kriterium (Punkte 0–100)",
+    "score": "Deine Bewertung",
+    "pay": "Lohn",
+    "unemployment": "Tiefste Arbeitslosigkeit",
+    "years": "Kürzeste Ausbildung",
+    "name": "Name (A–Z)",
+    "descending": "Absteigend — klicken für aufsteigend",
+    "ascending": "Aufsteigend — klicken für absteigend",
+    "bestFirst": "Beste zuerst",
+    "worstFirst": "Umgekehrte Reihenfolge"
   }
 }

@@ -12,10 +12,8 @@ import {
   MAX_UNEMP,
   MIN_PAY,
   REGIONS,
-  SORTS,
   YEARS,
   type MaturaFilters,
-  type Sort,
 } from "./use-matura-filters";
 
 const field = "mt-1 w-full rounded-md border border-border bg-card px-2 py-1.5 text-sm font-normal";
@@ -130,21 +128,6 @@ export function MaturaFilterPanel({
           onChange={(e) => update({ q: e.target.value })}
           placeholder={t("searchPlaceholder")}
         />
-      </label>
-
-      <label className="block text-xs font-semibold">
-        {t("sort")}
-        <select
-          className={field}
-          value={f.sort}
-          onChange={(e) => update({ sort: e.target.value as Sort })}
-        >
-          {SORTS.map((s) => (
-            <option key={s} value={s}>
-              {t(`sorts.${s}`)}
-            </option>
-          ))}
-        </select>
       </label>
 
       <Chips

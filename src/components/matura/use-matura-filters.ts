@@ -2,9 +2,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Offer, Programme } from "@/lib/dataset-types";
 import { catalogue } from "@/lib/programmes";
+import { DIMENSION_IDS } from "@/lib/dimensions";
+import { compareNullable, type SortDir } from "@/components/sort/sort-control";
 
-export type Sort =
-  "field" | "score" | "payMid" | "payEntry" | "unemployment" | "nonCompletion" | "years";
+export type Sort = string;
+const DIMS = DIMENSION_IDS.filter((d) => d !== "meaning");
 export const SORTS: Sort[] = [
   "field",
   "score",
@@ -13,7 +15,13 @@ export const SORTS: Sort[] = [
   "unemployment",
   "nonCompletion",
   "years",
+  "institutions",
+  "name",
+  ...DIMS.map((d) => `dim:${d}`),
 ];
+/** Direction meaning "best first" for each sort key. */
+export const naturalDir = (s: Sort): SortDir =>
+  ["unemployment", "nonCompletion", "years", "name"].includes(s) ? "asc" : "desc";
 export const ADMISSIONS = ["open", "ems", "selection", "work"] as const;
 export const REGIONS = [
   "zurich",
@@ -46,6 +54,7 @@ export interface MaturaFilters {
   maxUnemp?: number;
   maxDrop?: number;
   sort: Sort;
+  dir: SortDir;
 }
 
 export const EMPTY: MaturaFilters = {
@@ -59,6 +68,7 @@ export const EMPTY: MaturaFilters = {
   strongOnly: false,
   hideMaster: false,
   sort: "field",
+  dir: "desc",
 };
 
 /** Page-specific query keys (all start with "m" so they never clash with the app state). */
@@ -72,6 +82,7 @@ const KEYS = [
   "mi",
   "ms",
   "mh",
+  "mx",
   "my",
   "mp",
   "mu",
@@ -108,6 +119,10 @@ export function decodeFilters(p: URLSearchParams): MaturaFilters {
     maxUnemp: num(p.get("mu")),
     maxDrop: num(p.get("md")),
     sort: sort && SORTS.includes(sort) ? sort : "field",
+    dir:
+      p.get("mx") === "asc" || p.get("mx") === "desc"
+        ? (p.get("mx") as SortDir)
+        : naturalDir(sort && SORTS.includes(sort) ? sort : "field"),
   };
 }
 
@@ -128,6 +143,7 @@ export function encodeFilters(f: MaturaFilters, into: URLSearchParams) {
   set("mu", f.maxUnemp?.toString());
   set("md", f.maxDrop?.toString());
   set("mo", f.sort !== "field" && f.sort);
+  set("mx", f.dir !== naturalDir(f.sort) && f.dir);
   return into;
 }
 
@@ -156,7 +172,7 @@ export function useMaturaFilters() {
       ...s,
       [key]: s[key].includes(v) ? s[key].filter((x) => x !== v) : [...s[key], v],
     }));
-  const reset = () => setF((s) => ({ ...EMPTY, sort: s.sort }));
+  const reset = () => setF((s) => ({ ...EMPTY, sort: s.sort, dir: s.dir }));
   return { f, update, toggle, reset };
 }
 
@@ -195,6 +211,8 @@ export interface Row {
 export function useFilteredProgrammes(
   f: MaturaFilters,
   score: (p: Programme) => number | null,
+  dimScore: (p: Programme, dim: string) => number | null,
+  lang: "en" | "de",
   deps: unknown,
 ) {
   return useMemo(() => {
@@ -238,17 +256,36 @@ export function useFilteredProgrammes(
       if (f.minPay !== undefined && (row.payMid ?? 0) < f.minPay) continue;
       rows.push(row);
     }
-    const key: Record<Sort, (r: Row) => number> = {
-      field: (r) =>
-        groupIds.indexOf(r.p.group) * 1000 + (r.p.masterOnly ? 500 : 0) - (score(r.p) ?? 0),
-      score: (r) => -(score(r.p) ?? -1),
-      payMid: (r) => -(r.payMid ?? 0),
-      payEntry: (r) => -(r.payEntry ?? 0),
-      unemployment: (r) => r.p.unemployment.value ?? 99,
-      nonCompletion: (r) => r.p.nonCompletion.value ?? 99,
-      years: (r) => r.p.years,
+    const value = (r: Row): number | string | null => {
+      switch (f.sort) {
+        case "score":
+        case "field":
+          return score(r.p);
+        case "payMid":
+          return r.payMid;
+        case "payEntry":
+          return r.payEntry;
+        case "unemployment":
+          return r.p.unemployment.value;
+        case "nonCompletion":
+          return r.p.nonCompletion.value;
+        case "years":
+          return r.p.years;
+        case "institutions":
+          return r.match.length;
+        case "name":
+          return r.p.name[lang];
+        default:
+          return f.sort.startsWith("dim:") ? dimScore(r.p, f.sort.slice(4)) : score(r.p);
+      }
     };
-    return rows.sort((a, b) => key[f.sort](a) - key[f.sort](b));
+    const groupKey = (r: Row) => groupIds.indexOf(r.p.group) * 2 + (r.p.masterOnly ? 1 : 0);
+    return rows.sort(
+      (a, b) =>
+        (f.sort === "field" ? groupKey(a) - groupKey(b) : 0) ||
+        compareNullable(value(a), value(b), f.dir) ||
+        a.p.name[lang].localeCompare(b.p.name[lang]),
+    );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [f, deps]);
 }

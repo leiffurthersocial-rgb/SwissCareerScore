@@ -437,7 +437,8 @@
       "payEntry": "Starting pay",
       "unemployment": "Lowest unemployment",
       "nonCompletion": "Lowest drop-out",
-      "years": "Shortest"
+      "years": "Shortest",
+      "institutions": "Most institutions"
     },
     "typeFilter": "Type of institution",
     "types": {
@@ -518,5 +519,20 @@
     "atMatching": "At the {count} matching institutions",
     "weightsTitle": "Adjust your weights",
     "weightsHelp": "Changes the score of every programme (same weights as the ranking page)."
+  },
+  "sort": {
+    "label": "Sort by",
+    "overall": "Overall",
+    "facts": "Key facts",
+    "dimensions": "Single criterion (score 0–100)",
+    "score": "Your score",
+    "pay": "Pay",
+    "unemployment": "Lowest unemployment",
+    "years": "Shortest training",
+    "name": "Name (A–Z)",
+    "descending": "Descending — click for ascending",
+    "ascending": "Ascending — click for descending",
+    "bestFirst": "Best first",
+    "worstFirst": "Reversed order"
   }
 }

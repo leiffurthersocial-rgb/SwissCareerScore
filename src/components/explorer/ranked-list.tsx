@@ -33,12 +33,15 @@ export function RankedList({
   onToggleCompare,
   queryString,
   results,
+  sortNote,
 }: {
   rows: Row[];
   compare: string[];
   onToggleCompare: (id: string) => void;
   queryString: string;
   results?: Map<string, EntityResult>;
+  /** Extra line showing the value the list is currently sorted by. */
+  sortNote?: (row: Row) => string | null;
 }) {
   const t = useTranslations("list");
   const th = useTranslations("home");
@@ -46,9 +49,10 @@ export function RankedList({
   const locale = useLocale();
   const full = compare.length >= MAX_COMPARE;
   const qs = queryString ? `?${queryString}` : "";
-  if (!rows.length) return <p className="py-10 text-center text-muted-foreground">{t("noResults")}</p>;
+  if (!rows.length)
+    return <p className="text-muted-foreground py-10 text-center">{t("noResults")}</p>;
   return (
-    <ol className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
+    <ol className="divide-border border-border bg-card divide-y overflow-hidden rounded-xl border">
       {rows.map(({ entity: e, result: r }) => {
         const name = displayName(e, locale);
         const selected = compare.includes(e.id);
@@ -62,12 +66,16 @@ export function RankedList({
                 score={score}
                 label={
                   score !== null
-                    ? t("scoreOf", { score: score.toFixed(0), lo: (r.band?.p10 ?? score).toFixed(0), hi: (r.band?.p90 ?? score).toFixed(0) })
+                    ? t("scoreOf", {
+                        score: score.toFixed(0),
+                        lo: (r.band?.p10 ?? score).toFixed(0),
+                        hi: (r.band?.p90 ?? score).toFixed(0),
+                      })
                     : undefined
                 }
               />
               {r.rank !== null ? (
-                <span className="text-xs text-muted-foreground tabular-nums">
+                <span className="text-muted-foreground text-xs tabular-nums">
                   <span className="sr-only">{t("rank")} </span>#{r.rank}
                 </span>
               ) : null}
@@ -77,55 +85,79 @@ export function RankedList({
                 <Link href={`/entity/${e.id}${qs}`} className="font-semibold hover:underline">
                   {name}
                 </Link>
-                <Badge variant="outline">{e.kind === "occupation" ? tk("occupation") : (e.eduType ?? tk("education"))}</Badge>
+                <Badge variant="outline">
+                  {e.kind === "occupation" ? tk("occupation") : (e.eduType ?? tk("education"))}
+                </Badge>
                 {r.insufficientData ? (
                   <Badge variant="warning" title={t("insufficientTip")}>
                     {t("insufficient")}
                   </Badge>
                 ) : null}
                 {r.sensitivity?.fragile ? (
-                  <Badge variant="warning" title={t("fragileTip", { shift: r.sensitivity.maxShift })}>
+                  <Badge
+                    variant="warning"
+                    title={t("fragileTip", { shift: r.sensitivity.maxShift })}
+                  >
                     <AlertTriangle className="size-3" aria-hidden />
                     {t("fragile")}
-                    <span className="sr-only">: {t("fragileTip", { shift: r.sensitivity.maxShift })}</span>
+                    <span className="sr-only">
+                      : {t("fragileTip", { shift: r.sensitivity.maxShift })}
+                    </span>
                   </Badge>
                 ) : null}
               </div>
-              <dl className="mt-1 flex flex-wrap gap-x-4 gap-y-0.5 text-xs text-muted-foreground">
+              {sortNote?.({ entity: e, result: r }) ? (
+                <p className="bg-accent text-accent-foreground mt-1 inline-block rounded px-1.5 py-0.5 text-xs font-medium">
+                  {sortNote({ entity: e, result: r })}
+                </p>
+              ) : null}
+              <dl className="text-muted-foreground mt-1 flex flex-wrap gap-x-4 gap-y-0.5 text-xs">
                 {e.p !== null ? (
                   <div className="flex gap-1">
                     <dt>{th("facts.pay")}:</dt>
-                    <dd className="font-medium text-foreground tabular-nums">CHF {formatNumber(Math.round(e.p / 100) * 100, locale)}</dd>
+                    <dd className="text-foreground font-medium tabular-nums">
+                      CHF {formatNumber(Math.round(e.p / 100) * 100, locale)}
+                    </dd>
                   </div>
                 ) : null}
                 {e.y !== null ? (
                   <div className="flex gap-1">
                     <dt>{th("facts.years")}:</dt>
-                    <dd className="font-medium text-foreground tabular-nums">{formatNumber(e.y, locale, 1)}</dd>
+                    <dd className="text-foreground font-medium tabular-nums">
+                      {formatNumber(e.y, locale, 1)}
+                    </dd>
                   </div>
                 ) : null}
                 {unemp !== null && unemp !== undefined ? (
                   <div className="flex gap-1">
                     <dt>{th("facts.unemp")}:</dt>
-                    <dd className="font-medium text-foreground tabular-nums">{formatNumber(unemp, locale, 1)} %</dd>
+                    <dd className="text-foreground font-medium tabular-nums">
+                      {formatNumber(unemp, locale, 1)} %
+                    </dd>
                   </div>
                 ) : null}
               </dl>
               {r.rankBand || r.coverage < 0.999 ? (
-                <p className="mt-0.5 text-xs text-muted-foreground">
-                  {r.rankBand ? t("rankBand", { best: r.rankBand.best, worst: r.rankBand.worst }) : null}
+                <p className="text-muted-foreground mt-0.5 text-xs">
+                  {r.rankBand
+                    ? t("rankBand", { best: r.rankBand.best, worst: r.rankBand.worst })
+                    : null}
                   {r.rankBand && r.coverage < 0.999 ? " · " : null}
                   {r.coverage < 0.999 ? t("coverage", { pct: Math.round(r.coverage * 100) }) : null}
                 </p>
               ) : null}
               {dest.length ? (
                 <p className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs">
-                  <span className="inline-flex items-center gap-1 text-muted-foreground">
+                  <span className="text-muted-foreground inline-flex items-center gap-1">
                     <ArrowRight className="size-3" aria-hidden />
                     {th("leadsTo")}:
                   </span>
                   {dest.map((d) => (
-                    <Link key={d.id} href={`/entity/${d.id}${qs}`} className="rounded-full bg-muted px-2 py-0.5 hover:underline">
+                    <Link
+                      key={d.id}
+                      href={`/entity/${d.id}${qs}`}
+                      className="bg-muted rounded-full px-2 py-0.5 hover:underline"
+                    >
                       {displayName(d, locale)}
                     </Link>
                   ))}
@@ -146,7 +178,9 @@ export function RankedList({
               aria-label={selected ? t("removeCompare", { name }) : t("addCompare", { name })}
               className={cn(
                 "shrink-0 rounded-md border p-2 transition-colors disabled:opacity-40",
-                selected ? "border-primary bg-primary text-primary-foreground" : "border-border hover:bg-muted",
+                selected
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "border-border hover:bg-muted",
               )}
             >
               <GitCompare className="size-4" aria-hidden />

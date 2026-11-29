@@ -1,6 +1,6 @@
 "use client";
 import { SlidersHorizontal, X } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import { Hero } from "@/components/home/hero";
 import { PresetCards } from "@/components/home/preset-cards";
@@ -9,7 +9,15 @@ import { ShareButton } from "@/components/share-button";
 import { Button } from "@/components/ui/button";
 import { useAppState, useScores } from "@/hooks/use-app-state";
 import { Link } from "@/i18n/navigation";
-import { entities, filterable } from "@/lib/dataset";
+import { displayName, entities, filterable } from "@/lib/dataset";
+import { DIMENSION_IDS, type DimensionId } from "@/lib/dimensions";
+import {
+  compareNullable,
+  SortControl,
+  useUrlSort,
+  type SortDir,
+  type SortGroup,
+} from "@/components/sort/sort-control";
 import type { Filters } from "@/lib/filters";
 import { passesFilters } from "@/lib/filters";
 import type { EduType, EntityKind } from "@/lib/schema";
@@ -19,6 +27,8 @@ import { RankedList, type Row } from "./ranked-list";
 import { WeightPanel } from "./weight-panel";
 
 const PAGE = 30;
+const naturalDir = (id: string): SortDir =>
+  ["name", "years", "unemployment"].includes(id) ? "asc" : "desc";
 
 /** Starting points: which education paths are open to you right now. */
 const START_POINTS: { id: string; filters: Filters }[] = [
@@ -56,6 +66,9 @@ export function Explorer() {
   const th = useTranslations("home");
   const tk = useTranslations("kind");
   const tw = useTranslations("weights");
+  const tsort = useTranslations("sort");
+  const td = useTranslations("dims");
+  const locale = useLocale();
   const app = useAppState();
   const { state } = app;
   const results = useScores(state);
@@ -71,17 +84,59 @@ export function Explorer() {
     });
   };
 
+  const sort = useUrlSort("so", "sd", "score", (id) => naturalDir(id));
+  const sortGroups: SortGroup[] = useMemo(
+    () => [
+      { label: tsort("overall"), options: [{ id: "score", label: tsort("score"), dir: "desc" }] },
+      {
+        label: tsort("facts"),
+        options: [
+          { id: "pay", label: tsort("pay"), dir: "desc" },
+          { id: "unemployment", label: tsort("unemployment"), dir: "asc" },
+          { id: "years", label: tsort("years"), dir: "asc" },
+          { id: "name", label: tsort("name"), dir: "asc" },
+        ],
+      },
+      {
+        label: tsort("dimensions"),
+        options: DIMENSION_IDS.filter((d) => d !== "meaning").map((d) => ({
+          id: `dim:${d}`,
+          label: td(`${d}.name`),
+          dir: "desc" as const,
+        })),
+      },
+    ],
+    [tsort, td],
+  );
+
   const rows = useMemo(() => {
     const f = { ...state.filters, kinds: [tab] };
+    const value = (r: Row): number | string | null => {
+      const e = r.entity;
+      if (sort.value === "name") return displayName(e, locale);
+      if (sort.value === "pay") return e.p;
+      if (sort.value === "years") return e.y;
+      if (sort.value === "unemployment") return e.m.stability?.[0] ?? null;
+      if (sort.value.startsWith("dim:"))
+        return r.result.dimensionScores[sort.value.slice(4) as DimensionId]?.score ?? null;
+      return r.result.rank === null ? null : r.result.composite;
+    };
     return entities
       .filter((e) => passesFilters(filterable(e), f))
       .map((e) => ({ entity: e, result: results.get(e.id)! }) as Row)
-      .sort((a, b) => {
-        const ra = a.result.rank ?? Infinity;
-        const rb = b.result.rank ?? Infinity;
-        return ra - rb || (b.result.composite ?? 0) - (a.result.composite ?? 0);
-      });
-  }, [results, state.filters, tab]);
+      .sort(
+        (a, b) =>
+          compareNullable(value(a), value(b), sort.dir) ||
+          (a.result.rank ?? Infinity) - (b.result.rank ?? Infinity),
+      );
+  }, [results, state.filters, tab, sort.value, sort.dir, locale]);
+
+  const sortNote = (r: Row): string | null => {
+    if (!sort.value.startsWith("dim:")) return null;
+    const d = sort.value.slice(4) as DimensionId;
+    const sc = r.result.dimensionScores[d]?.score;
+    return `${td(`${d}.name`)}: ${sc === null || sc === undefined ? "—" : `${Math.round(sc)}/100`}`;
+  };
 
   const toggleType = (ty: EduType) => {
     const cur = new Set(state.filters.eduTypes ?? []);
@@ -225,13 +280,26 @@ export function Explorer() {
               filters={state.filters}
               onChange={(f) => (setLimit(PAGE), app.setFilters({ ...f, kinds: [tab] }))}
             />
-            <p className="text-muted-foreground text-sm" aria-live="polite">
-              {t("results", { count: rows.length })}
-            </p>
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <p className="text-muted-foreground text-sm" aria-live="polite">
+                {t("results", { count: rows.length })}
+              </p>
+              <SortControl
+                id="ranking-sort"
+                groups={sortGroups}
+                value={sort.value}
+                dir={sort.dir}
+                onChange={(v, d) => {
+                  sort.set(v, d);
+                  setLimit(PAGE);
+                }}
+              />
+            </div>
             <div id="results" role="tabpanel">
               <RankedList
                 rows={rows.slice(0, limit)}
                 results={results}
+                sortNote={sortNote}
                 compare={state.compare}
                 onToggleCompare={app.toggleCompare}
                 queryString={app.queryString}
