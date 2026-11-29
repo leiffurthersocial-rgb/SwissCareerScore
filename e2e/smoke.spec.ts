@@ -96,3 +96,11 @@ test("after the Matura: filters combine, persist in the URL and survive weight c
   await page.getByRole("button", { name: "Clear all filters" }).first().click();
   await expect(page.getByText(/128 programmes/)).toBeVisible();
 });
+
+test("French and Italian are translated", async ({ page }) => {
+  await page.goto("/fr");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Trouvez le métier");
+  await expect(page.getByRole("tab", { name: "Métiers", exact: true })).toBeVisible();
+  await page.goto("/it/after-matura");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Tutti i percorsi di studio");
+});

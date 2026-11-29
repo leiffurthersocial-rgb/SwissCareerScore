@@ -519,7 +519,8 @@
     "payAtMatching": "Lohnfilter und Sortierung beziehen sich auf die passenden Hochschulen",
     "atMatching": "An den {count} passenden Hochschulen",
     "weightsTitle": "Gewichtung anpassen",
-    "weightsHelp": "Verändert die Bewertung aller Studiengänge (gleiche Gewichtung wie auf der Ranglisten-Seite)."
+    "weightsHelp": "Verändert die Bewertung aller Studiengänge (gleiche Gewichtung wie auf der Ranglisten-Seite).",
+    "regionPay": "regionales Lohnniveau {pct} %"
   },
   "sort": {
     "label": "Sortieren nach",

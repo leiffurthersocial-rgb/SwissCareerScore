@@ -1,6 +1,6 @@
 import { defineRouting } from "next-intl/routing";
 
-/** EN + DE ship first; FR/IT are scaffolded (message files fall back to EN for missing keys). */
+/** EN, DE, FR, IT are fully translated (messages fall back to EN per key if one is ever missing). */
 export const routing = defineRouting({
   locales: ["en", "de", "fr", "it"],
   defaultLocale: "en",

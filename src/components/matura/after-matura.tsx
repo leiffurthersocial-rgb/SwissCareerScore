@@ -522,7 +522,7 @@ function ProgrammeCard({
                             o.premium > 0
                               ? t("premium", { pct: Math.round(o.premium * 100) })
                               : null,
-                            t("region", { pct: signed(Math.round((i.regionPay - 1) * 100)) }),
+                            t("regionPay", { pct: signed(Math.round((i.regionPay - 1) * 100)) }),
                           ]
                             .filter(Boolean)
                             .join(" · ")}

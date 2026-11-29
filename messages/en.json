@@ -519,7 +519,8 @@
     "payAtMatching": "pay filters and sorting use the matching institutions",
     "atMatching": "At the {count} matching institutions",
     "weightsTitle": "Adjust your weights",
-    "weightsHelp": "Changes the score of every programme (same weights as the ranking page)."
+    "weightsHelp": "Changes the score of every programme (same weights as the ranking page).",
+    "regionPay": "regional pay {pct} %"
   },
   "sort": {
     "label": "Sort by",
