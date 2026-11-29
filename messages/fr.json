@@ -1,161 +1,619 @@
 {
-  "app": { "title": "SwissCareerScore", "tagline": "Comparez les métiers et formations en Suisse sur la base de données officielles — selon vos propres priorités.", "skip": "Aller au contenu", "seoTitle": "Métiers, apprentissages et études en Suisse comparés" },
-  "nav": { "ranking": "Classement", "compare": "Comparer", "methodology": "Méthodologie", "menu": "Navigation principale", "matura": "Après la maturité", "maturaShort": "Après matu" },
-  "disclaimer": { "short": "Aide à la décision, pas un conseil d’orientation.", "long": "Les scores combinent des statistiques officielles suisses et des estimations documentées. Ils décrivent des moyennes de grands groupes de professions, pas vos perspectives personnelles. Utilisez-les pour poser de meilleures questions — parlez à un·e conseiller·ère en orientation (orientation.ch) avant de décider." },
-  "theme": { "toggle": "Changer de thème", "light": "Clair", "dark": "Sombre", "system": "Système" },
-  "locale": { "label": "Langue" },
-  "kind": { "occupation": "Métier", "education": "Formation", "occupations": "Métiers", "educations": "Formations" },
-  "route": { "vocational": "Professionnelle", "academic": "Académique", "mixed": "Professionnelle → académique" },
+  "app": {
+    "title": "SwissCareerScore",
+    "tagline": "Comparez les métiers et formations en Suisse sur la base de données officielles — selon vos propres priorités.",
+    "skip": "Aller au contenu",
+    "seoTitle": "Métiers, apprentissages et études en Suisse comparés"
+  },
+  "nav": {
+    "ranking": "Classement",
+    "compare": "Comparer",
+    "methodology": "Méthodologie",
+    "menu": "Navigation principale",
+    "matura": "Après la maturité",
+    "maturaShort": "Après matu",
+    "finder": "Trouver mon métier",
+    "finderShort": "Métier",
+    "methodologyShort": "Méthode"
+  },
+  "disclaimer": {
+    "short": "Aide à la décision, pas un conseil d’orientation.",
+    "long": "Les scores combinent des statistiques officielles suisses et des estimations documentées. Ils décrivent des moyennes de grands groupes de professions, pas vos perspectives personnelles. Utilisez-les pour poser de meilleures questions — parlez à un·e conseiller·ère en orientation (orientation.ch) avant de décider."
+  },
+  "theme": {
+    "toggle": "Changer de thème",
+    "light": "Clair",
+    "dark": "Sombre",
+    "system": "Système"
+  },
+  "locale": {
+    "label": "Langue"
+  },
+  "kind": {
+    "occupation": "Métier",
+    "education": "Formation",
+    "occupations": "Métiers",
+    "educations": "Formations"
+  },
+  "route": {
+    "vocational": "Professionnelle",
+    "academic": "Académique",
+    "mixed": "Professionnelle → académique"
+  },
   "dims": {
-    "pay": { "name": "Salaire", "desc": "Salaire mensuel brut : 30 % début de carrière, 50 % milieu de carrière, 20 % potentiel (décile supérieur)." },
-    "stability": { "name": "Sécurité de l’emploi", "desc": "Faible taux de chômage inscrit dans la profession." },
-    "demand": { "name": "Demande", "desc": "Part des employeurs qui peinent à recruter à ce niveau dans ce secteur." },
-    "aiResilience": { "name": "Résistance à l’IA", "desc": "Faible exposition des tâches de la profession à l’IA et à l’automatisation (estimation)." },
-    "trainingEase": { "name": "Réussite de la formation", "desc": "Part élevée de personnes qui terminent la formation." },
-    "entryAccess": { "name": "Accès facile", "desc": "Peu d’obstacles à l’admission (numerus clausus, tests d’aptitude, places limitées)." },
-    "timeToQualify": { "name": "Démarrage rapide", "desc": "Peu d’années entre la fin de la scolarité obligatoire et la qualification." },
-    "careerGrowth": { "name": "Progression de carrière", "desc": "Évolution du salaire entre moins de 30 ans et plus de 50 ans dans le groupe de professions." },
-    "workLifeBalance": { "name": "Équilibre vie pro/privée", "desc": "Peu de travail de nuit et horaires hebdomadaires modérés." },
-    "flexibility": { "name": "Télétravail / flexibilité", "desc": "Part des personnes du secteur qui travaillent au moins parfois à domicile." },
-    "mobility": { "name": "Mobilité internationale", "desc": "Reconnaissance à l’étranger, indépendance linguistique et transférabilité (grille)." },
-    "regional": { "name": "Disponibilité régionale", "desc": "Disponible dans de nombreuses régions et régions linguistiques (grille)." },
-    "meaning": { "name": "Sens / utilité sociale", "desc": "Pas encore de source suisse défendable par profession — désactivé par défaut." }
+    "pay": {
+      "name": "Salaire",
+      "desc": "Salaire mensuel brut : 30 % début de carrière, 50 % milieu de carrière, 20 % potentiel (décile supérieur)."
+    },
+    "stability": {
+      "name": "Sécurité de l’emploi",
+      "desc": "Faible taux de chômage inscrit dans la profession."
+    },
+    "demand": {
+      "name": "Demande",
+      "desc": "Part des employeurs qui peinent à recruter à ce niveau dans ce secteur."
+    },
+    "aiResilience": {
+      "name": "Résistance à l’IA",
+      "desc": "Faible exposition des tâches de la profession à l’IA et à l’automatisation (estimation)."
+    },
+    "trainingEase": {
+      "name": "Réussite de la formation",
+      "desc": "Part élevée de personnes qui terminent la formation."
+    },
+    "entryAccess": {
+      "name": "Accès facile",
+      "desc": "Peu d’obstacles à l’admission (numerus clausus, tests d’aptitude, places limitées)."
+    },
+    "timeToQualify": {
+      "name": "Démarrage rapide",
+      "desc": "Peu d’années entre la fin de la scolarité obligatoire et la qualification."
+    },
+    "careerGrowth": {
+      "name": "Progression de carrière",
+      "desc": "Évolution du salaire entre moins de 30 ans et plus de 50 ans dans le groupe de professions."
+    },
+    "workLifeBalance": {
+      "name": "Équilibre vie pro/privée",
+      "desc": "Peu de travail de nuit et horaires hebdomadaires modérés."
+    },
+    "flexibility": {
+      "name": "Télétravail / flexibilité",
+      "desc": "Part des personnes du secteur qui travaillent au moins parfois à domicile."
+    },
+    "mobility": {
+      "name": "Mobilité internationale",
+      "desc": "Reconnaissance à l’étranger, indépendance linguistique et transférabilité (grille)."
+    },
+    "regional": {
+      "name": "Disponibilité régionale",
+      "desc": "Disponible dans de nombreuses régions et régions linguistiques (grille)."
+    },
+    "meaning": {
+      "name": "Sens / utilité sociale",
+      "desc": "Pas encore de source suisse défendable par profession — désactivé par défaut."
+    }
   },
   "weights": {
-    "title": "Qu’est-ce qui compte pour vous ?", "presets": "Profils",
-    "preset": { "balanced": "Équilibré", "money": "Salaire d’abord", "security": "Sécurité d’abord", "futureProof": "Résistant à l’IA", "lowStress": "Peu de stress", "fastStart": "Démarrage rapide", "custom": "Personnalisé" },
+    "title": "Qu’est-ce qui compte pour vous ?",
+    "presets": "Profils",
+    "preset": {
+      "balanced": "Équilibré",
+      "money": "Salaire d’abord",
+      "security": "Sécurité d’abord",
+      "futureProof": "Résistant à l’IA",
+      "lowStress": "Peu de stress",
+      "fastStart": "Démarrage rapide",
+      "custom": "Personnalisé"
+    },
     "presetHelp": "Équilibré = pondérations égales (voir méthodologie). Déplacer un curseur passe en mode personnalisé.",
-    "lock": "Verrouiller {dim}", "unlock": "Déverrouiller {dim}", "weightOf": "Poids de {dim}", "percent": "{value} %", "reset": "Réinitialiser",
-    "wizard": "Aidez-moi à choisir (par paires)", "showMeaning": "Afficher la dimension désactivée",
+    "lock": "Verrouiller {dim}",
+    "unlock": "Déverrouiller {dim}",
+    "weightOf": "Poids de {dim}",
+    "percent": "{value} %",
+    "reset": "Réinitialiser",
+    "wizard": "Aidez-moi à choisir (par paires)",
+    "showMeaning": "Afficher la dimension désactivée",
     "overlap": "{a} et {b} évoluent ensemble (ρ = {rho}). Les pondérer tous deux compte deux fois un signal similaire.",
-    "noData": "pas encore de données", "model": "Modèle de score", "modeLabel": "Échelle",
-    "mode": { "absolute": "Échelles de valeur absolues (recommandé)", "relative": "Par rapport aux autres entrées (percentiles)" },
-    "modeHelp": { "absolute": "Chaque dimension est notée sur une échelle fixe et documentée ; l’ampleur compte : le salaire suit une courbe logarithmique où CHF 300 000 par an = 100.", "relative": "Chaque dimension est classée par rapport à tous les autres métiers (ou formations) : meilleur = 100, pire = 0. Les écarts d’ampleur sont perdus." },
+    "noData": "pas encore de données",
+    "model": "Modèle de score",
+    "modeLabel": "Échelle",
+    "mode": {
+      "absolute": "Échelles de valeur absolues (recommandé)",
+      "relative": "Par rapport aux autres entrées (percentiles)"
+    },
+    "modeHelp": {
+      "absolute": "Chaque dimension est notée sur une échelle fixe et documentée ; l’ampleur compte : le salaire suit une courbe logarithmique où CHF 300 000 par an = 100.",
+      "relative": "Chaque dimension est classée par rapport à tous les autres métiers (ou formations) : meilleur = 100, pire = 0. Les écarts d’ampleur sont perdus."
+    },
     "flawLabel": "Pénalité pour les points faibles",
-    "flaw": { "none": "Aucune (moyenne pondérée simple)", "moderate": "Modérée", "strong": "Forte (moyenne géométrique)", "severe": "Sévère (moyenne harmonique)" },
+    "flaw": {
+      "none": "Aucune (moyenne pondérée simple)",
+      "moderate": "Modérée",
+      "strong": "Forte (moyenne géométrique)",
+      "severe": "Sévère (moyenne harmonique)"
+    },
     "flawHelp": "Avec une pénalité, une dimension très faible fait davantage baisser le score global qu’une dimension tout aussi forte ne le fait monter."
   },
   "filters": {
-    "title": "Filtres", "kind": "Afficher", "all": "Tous", "route": "Voie", "anyRoute": "Toutes les voies", "maxYears": "Années de formation max.", "anyYears": "Toutes",
-    "language": "Région linguistique", "anyLanguage": "Toutes", "lang": { "de": "Allemand", "fr": "Français", "it": "Italien" },
-    "minPay": "Salaire médian min. (CHF/mois)", "search": "Recherche", "searchPlaceholder": "p. ex. soins, informatique", "clear": "Effacer les filtres",
+    "title": "Filtres",
+    "kind": "Afficher",
+    "all": "Tous",
+    "route": "Voie",
+    "anyRoute": "Toutes les voies",
+    "maxYears": "Années de formation max.",
+    "anyYears": "Toutes",
+    "language": "Région linguistique",
+    "anyLanguage": "Toutes",
+    "lang": {
+      "de": "Allemand",
+      "fr": "Français",
+      "it": "Italien"
+    },
+    "minPay": "Salaire médian min. (CHF/mois)",
+    "search": "Recherche",
+    "searchPlaceholder": "p. ex. soins, informatique",
+    "clear": "Effacer les filtres",
     "hint": "Les filtres masquent seulement des entrées ; scores et rangs restent comparables."
   },
   "list": {
-    "results": "{count, plural, =0 {Aucun résultat} one {# résultat} other {# résultats}}", "rank": "Rang", "score": "Score",
-    "scoreOf": "Score {score} sur 100, fourchette plausible {lo}–{hi}", "range": "Fourchette", "coverage": "Couverture des données {pct} %",
-    "insufficient": "Données insuffisantes", "insufficientTip": "Moins de 60 % de vos pondérations reposent sur des données. Affiché sans rang.",
-    "fragile": "Fragile", "fragileTip": "Le rang varie jusqu’à {shift} places si une seule pondération change de ±20 %.",
-    "rankBand": "rang plausible {best}–{worst}", "compare": "Comparer", "addCompare": "Ajouter {name} à la comparaison", "removeCompare": "Retirer {name} de la comparaison",
-    "compareFull": "Vous pouvez comparer jusqu’à 4 entrées.", "openCompare": "Comparer la sélection ({count})", "clearCompare": "Effacer la sélection", "details": "Détails",
-    "noResults": "Aucune entrée ne correspond à ces filtres.", "pool": "Les métiers et les formations sont classés séparément (percentiles au sein de chaque groupe).",
+    "results": "{count, plural, =0 {Aucun résultat} one {# résultat} other {# résultats}}",
+    "rank": "Rang",
+    "score": "Score",
+    "scoreOf": "Score {score} sur 100, fourchette plausible {lo}–{hi}",
+    "range": "Fourchette",
+    "coverage": "Couverture des données {pct} %",
+    "insufficient": "Données insuffisantes",
+    "insufficientTip": "Moins de 60 % de vos pondérations reposent sur des données. Affiché sans rang.",
+    "fragile": "Fragile",
+    "fragileTip": "Le rang varie jusqu’à {shift} places si une seule pondération change de ±20 %.",
+    "rankBand": "rang plausible {best}–{worst}",
+    "compare": "Comparer",
+    "addCompare": "Ajouter {name} à la comparaison",
+    "removeCompare": "Retirer {name} de la comparaison",
+    "compareFull": "Vous pouvez comparer jusqu’à 4 entrées.",
+    "openCompare": "Comparer la sélection ({count})",
+    "clearCompare": "Effacer la sélection",
+    "details": "Détails",
+    "noResults": "Aucune entrée ne correspond à ces filtres.",
+    "pool": "Les métiers et les formations sont classés séparément (percentiles au sein de chaque groupe).",
     "showMore": "Afficher plus ({shown} sur {total} affichés)"
   },
   "entity": {
-    "back": "Retour au classement", "composite": "Score global", "range": "Fourchette plausible (P10–P90) : {lo}–{hi}", "rank": "Rang {rank} sur {total} {group}",
-    "rankBand": "Fourchette de rang plausible {best}–{worst}", "breakdown": "Comment le score est calculé",
+    "back": "Retour au classement",
+    "composite": "Score global",
+    "range": "Fourchette plausible (P10–P90) : {lo}–{hi}",
+    "rank": "Rang {rank} sur {total} {group}",
+    "rankBand": "Fourchette de rang plausible {best}–{worst}",
+    "breakdown": "Comment le score est calculé",
     "breakdownHelp": "Chaque barre montre poids × score de la dimension. Les dimensions manquantes sont écartées et leur poids redistribué.",
-    "dimension": "Dimension", "weight": "Poids", "effWeight": "Poids effectif", "dimScore": "Score (0–100)", "points": "Points", "raw": "Valeur brute", "missing": "manquant",
-    "radar": "Profil", "radarDesc": "Scores des dimensions de 0 (pire du groupe) à 100 (meilleur du groupe).", "data": "Toutes les données",
-    "dataHelp": "Cliquez sur une valeur pour voir sa source, son année et sa fiabilité.", "sensitivity": "Sensibilité aux pondérations",
-    "sensitivityHelp": "Plus grand changement de rang si une pondération varie de ±20 %.", "noShift": "stable",
-    "places": "{n, plural, one {# place} other {# places}}", "pathway": "Parcours de qualification", "leadsTo": "Mène à", "trainedVia": "Formation typique",
-    "years": "{n} ans", "regions": "Régions linguistiques", "notFound": "Entrée introuvable.", "formula": "Formule", "estimate": "Estimation",
-    "linearSum": "Moyenne pondérée", "flawPenalty": "Pénalité pour les points faibles",
-    "scaleAbsolute": "Les scores des dimensions utilisent des échelles absolues (voir méthodologie).", "scaleRelative": "Les scores des dimensions sont des rangs percentiles dans le groupe.",
-    "leadsTitle": "Où cela mène", "leadsDesc": "Métiers auxquels cette formation donne accès, classés selon vos pondérations actuelles.",
-    "nextTitle": "Formations continues", "nextDesc": "Formations possibles ensuite.", "furtherTitle": "Accessible avec une formation continue",
-    "pathsTitle": "Comment y parvenir", "pathsDesc": "Formations qui mènent à ce métier.", "noLinks": "Aucun lien de carrière enregistré pour cette entrée.",
-    "careerSource": "Liens issus des profils de berufsberatung.ch / orientation.ch.", "keyFacts": "Chiffres clés", "expert": "estimation d’expert", "stat": "statistique"
+    "dimension": "Dimension",
+    "weight": "Poids",
+    "effWeight": "Poids effectif",
+    "dimScore": "Score (0–100)",
+    "points": "Points",
+    "raw": "Valeur brute",
+    "missing": "manquant",
+    "radar": "Profil",
+    "radarDesc": "Scores des dimensions de 0 (pire du groupe) à 100 (meilleur du groupe).",
+    "data": "Toutes les données",
+    "dataHelp": "Cliquez sur une valeur pour voir sa source, son année et sa fiabilité.",
+    "sensitivity": "Sensibilité aux pondérations",
+    "sensitivityHelp": "Plus grand changement de rang si une pondération varie de ±20 %.",
+    "noShift": "stable",
+    "places": "{n, plural, one {# place} other {# places}}",
+    "pathway": "Parcours de qualification",
+    "leadsTo": "Mène à",
+    "trainedVia": "Formation typique",
+    "years": "{n} ans",
+    "regions": "Régions linguistiques",
+    "notFound": "Entrée introuvable.",
+    "formula": "Formule",
+    "estimate": "Estimation",
+    "linearSum": "Moyenne pondérée",
+    "flawPenalty": "Pénalité pour les points faibles",
+    "scaleAbsolute": "Les scores des dimensions utilisent des échelles absolues (voir méthodologie).",
+    "scaleRelative": "Les scores des dimensions sont des rangs percentiles dans le groupe.",
+    "leadsTitle": "Où cela mène",
+    "leadsDesc": "Métiers auxquels cette formation donne accès, classés selon vos pondérations actuelles.",
+    "nextTitle": "Formations continues",
+    "nextDesc": "Formations possibles ensuite.",
+    "furtherTitle": "Accessible avec une formation continue",
+    "pathsTitle": "Comment y parvenir",
+    "pathsDesc": "Formations qui mènent à ce métier.",
+    "noLinks": "Aucun lien de carrière enregistré pour cette entrée.",
+    "careerSource": "Liens issus des profils de berufsberatung.ch / orientation.ch.",
+    "keyFacts": "Chiffres clés",
+    "expert": "estimation d’expert",
+    "stat": "statistique"
   },
   "inputs": {
-    "payEntry": "Salaire d’entrée (médian)", "payMid": "Salaire en milieu de carrière, 30–49 ans (médian)", "paySenior": "Salaire dès 50 ans (médian)",
-    "payP25": "Salaire P25 (tous âges)", "payP75": "Salaire P75 (tous âges)", "unemploymentRate": "Taux de chômage inscrit",
-    "recruitmentDifficulty": "Employeurs ayant des difficultés de recrutement", "aiExposure": "Indice d’exposition à l’IA/automatisation",
-    "nonCompletion": "N’ont pas terminé la formation", "entryAccess": "Obstacle à l’admission (0–3)", "yearsToQualify": "Années jusqu’à la qualification",
-    "nightWork": "Travail de nuit (habituel ou occasionnel)", "weeklyHours": "Horaire hebdomadaire habituel (plein temps)", "telework": "Travaille au moins parfois à domicile",
-    "mobility": "Mobilité internationale (0–9)", "regionalUbiquity": "Présence géographique (0–3)", "trainingRegions": "Régions linguistiques qui la proposent",
-    "apprenticeWage": "Salaire d’apprenti·e, dernière année", "payP90": "Salaire P90 (10 % gagnent plus)", "payMidExpert": "Salaire en milieu de carrière — estimation d’expert",
-    "teleworkExpert": "Télétravail — estimation d’expert", "wlbExpert": "Équilibre vie pro/privée — estimation d’expert", "demandExpert": "Pénurie — estimation d’expert",
-    "aiExpert": "Exposition à l’IA — estimation d’expert", "payEntryExpert": "Salaire ~1 an après le diplôme — estimation d’expert",
-    "unemploymentExpert": "Chômage — estimation d’expert", "nonCompletionExpert": "Abandon — estimation d’expert"
+    "payEntry": "Salaire d’entrée (médian)",
+    "payMid": "Salaire en milieu de carrière, 30–49 ans (médian)",
+    "paySenior": "Salaire dès 50 ans (médian)",
+    "payP25": "Salaire P25 (tous âges)",
+    "payP75": "Salaire P75 (tous âges)",
+    "unemploymentRate": "Taux de chômage inscrit",
+    "recruitmentDifficulty": "Employeurs ayant des difficultés de recrutement",
+    "aiExposure": "Indice d’exposition à l’IA/automatisation",
+    "nonCompletion": "N’ont pas terminé la formation",
+    "entryAccess": "Obstacle à l’admission (0–3)",
+    "yearsToQualify": "Années jusqu’à la qualification",
+    "nightWork": "Travail de nuit (habituel ou occasionnel)",
+    "weeklyHours": "Horaire hebdomadaire habituel (plein temps)",
+    "telework": "Travaille au moins parfois à domicile",
+    "mobility": "Mobilité internationale (0–9)",
+    "regionalUbiquity": "Présence géographique (0–3)",
+    "trainingRegions": "Régions linguistiques qui la proposent",
+    "apprenticeWage": "Salaire d’apprenti·e, dernière année",
+    "payP90": "Salaire P90 (10 % gagnent plus)",
+    "payMidExpert": "Salaire en milieu de carrière — estimation d’expert",
+    "teleworkExpert": "Télétravail — estimation d’expert",
+    "wlbExpert": "Équilibre vie pro/privée — estimation d’expert",
+    "demandExpert": "Pénurie — estimation d’expert",
+    "aiExpert": "Exposition à l’IA — estimation d’expert",
+    "payEntryExpert": "Salaire ~1 an après le diplôme — estimation d’expert",
+    "unemploymentExpert": "Chômage — estimation d’expert",
+    "nonCompletionExpert": "Abandon — estimation d’expert"
   },
   "source": {
-    "title": "Source", "value": "Valeur", "statistic": "Statistique utilisée", "year": "Année de référence", "confidence": "Fiabilité", "match": "Correspondance",
-    "inherited": "Repris de", "note": "Remarque", "open": "Ouvrir la source", "missing": "Pas de données — cette valeur manque et n’est pas imputée.",
-    "conf": { "measured": "Mesuré", "estimated": "Estimé", "expert-judgment": "Jugement d’expert" },
-    "matchLevel": { "exact": "correspondance exacte", "isco4": "groupe de base de professions (CITP 4 chiffres)", "isco3": "groupe CITP à 3 chiffres", "isco2": "grand groupe de professions (CITP 2 chiffres)", "isco1": "grand groupe principal (CITP 1 chiffre)", "field": "domaine d’études", "sector": "secteur économique", "education-level": "niveau de formation", "derived": "repris d’une entrée liée" }
+    "title": "Source",
+    "value": "Valeur",
+    "statistic": "Statistique utilisée",
+    "year": "Année de référence",
+    "confidence": "Fiabilité",
+    "match": "Correspondance",
+    "inherited": "Repris de",
+    "note": "Remarque",
+    "open": "Ouvrir la source",
+    "missing": "Pas de données — cette valeur manque et n’est pas imputée.",
+    "conf": {
+      "measured": "Mesuré",
+      "estimated": "Estimé",
+      "expert-judgment": "Jugement d’expert"
+    },
+    "matchLevel": {
+      "exact": "correspondance exacte",
+      "isco4": "groupe de base de professions (CITP 4 chiffres)",
+      "isco3": "groupe CITP à 3 chiffres",
+      "isco2": "grand groupe de professions (CITP 2 chiffres)",
+      "isco1": "grand groupe principal (CITP 1 chiffre)",
+      "field": "domaine d’études",
+      "sector": "secteur économique",
+      "education-level": "niveau de formation",
+      "derived": "repris d’une entrée liée"
+    }
   },
-  "compare": { "title": "Comparer", "empty": "Sélectionnez jusqu’à 4 entrées dans le classement pour les comparer côte à côte.", "remove": "Retirer", "dimension": "Dimension", "overall": "Score global" },
+  "compare": {
+    "title": "Comparer",
+    "empty": "Sélectionnez jusqu’à 4 entrées dans le classement pour les comparer côte à côte.",
+    "remove": "Retirer",
+    "dimension": "Dimension",
+    "overall": "Score global"
+  },
   "ahp": {
-    "title": "Qu’est-ce qui compte le plus ?", "desc": "Répondez à quelques questions par paires. Nous en déduisons des pondérations avec la méthode AHP (Analytic Hierarchy Process).",
-    "question": "Qu’est-ce qui compte le plus pour vous ?", "equal": "Égal", "slightly": "Un peu", "moderately": "Modérément", "strongly": "Fortement", "extremely": "Extrêmement",
-    "progress": "Question {n} sur {total}", "next": "Suivant", "back": "Retour", "apply": "Appliquer les pondérations", "result": "Vos pondérations déduites",
-    "consistency": "Ratio de cohérence {cr}", "inconsistent": "Vos réponses se contredisent un peu (CR > 0,10). Pensez à les revoir.", "consistent": "Vos réponses sont cohérentes.",
-    "groups": { "money": "Argent (salaire, progression)", "security": "Sécurité (stabilité, demande, résistance à l’IA)", "effort": "Peu d’effort pour se qualifier (réussite, accès, rapidité)", "lifestyle": "Mode de vie (équilibre, flexibilité)", "place": "Lieu (mobilité internationale, disponibilité régionale)" }
+    "title": "Qu’est-ce qui compte le plus ?",
+    "desc": "Répondez à quelques questions par paires. Nous en déduisons des pondérations avec la méthode AHP (Analytic Hierarchy Process).",
+    "question": "Qu’est-ce qui compte le plus pour vous ?",
+    "equal": "Égal",
+    "slightly": "Un peu",
+    "moderately": "Modérément",
+    "strongly": "Fortement",
+    "extremely": "Extrêmement",
+    "progress": "Question {n} sur {total}",
+    "next": "Suivant",
+    "back": "Retour",
+    "apply": "Appliquer les pondérations",
+    "result": "Vos pondérations déduites",
+    "consistency": "Ratio de cohérence {cr}",
+    "inconsistent": "Vos réponses se contredisent un peu (CR > 0,10). Pensez à les revoir.",
+    "consistent": "Vos réponses sont cohérentes.",
+    "groups": {
+      "money": "Argent (salaire, progression)",
+      "security": "Sécurité (stabilité, demande, résistance à l’IA)",
+      "effort": "Peu d’effort pour se qualifier (réussite, accès, rapidité)",
+      "lifestyle": "Mode de vie (équilibre, flexibilité)",
+      "place": "Lieu (mobilité internationale, disponibilité régionale)"
+    }
   },
-  "methodology": { "title": "Méthodologie" },
-  "share": { "copy": "Copier le lien", "copied": "Lien copié", "help": "Vos réglages sont enregistrés dans l’URL — partagez-la ou ajoutez-la aux favoris." },
-  "common": { "close": "Fermer", "loading": "Chargement…" },
+  "methodology": {
+    "title": "Méthodologie"
+  },
+  "share": {
+    "copy": "Copier le lien",
+    "copied": "Lien copié",
+    "help": "Vos réglages sont enregistrés dans l’URL — partagez-la ou ajoutez-la aux favoris."
+  },
+  "common": {
+    "close": "Fermer",
+    "loading": "Chargement…"
+  },
   "home": {
-    "eyebrow": "Les carrières en Suisse, évaluées avec des données officielles", "title": "Trouvez le métier ou la formation qui correspond à ce qui compte pour vous",
+    "eyebrow": "Les carrières en Suisse, évaluées avec des données officielles",
+    "title": "Trouvez le métier ou la formation qui correspond à ce qui compte pour vous",
     "subtitle": "Classez plus de 450 métiers et plus de 800 apprentissages, écoles supérieures et études en Suisse selon le salaire, la sécurité, le risque lié à l’IA, l’équilibre vie pro/privée et plus encore — avec une source pour chaque chiffre.",
-    "searchLabel": "Rechercher des métiers et des formations", "searchPlaceholder": "Rechercher p. ex. infirmier, informaticien, médecin …",
-    "sources": "Données : OFS, SECO, orientation.ch + estimations d’experts signalées", "jump": "Voir le classement complet",
+    "searchLabel": "Rechercher des métiers et des formations",
+    "searchPlaceholder": "Rechercher p. ex. infirmier, informaticien, médecin …",
+    "sources": "Données : OFS, SECO, orientation.ch + estimations d’experts signalées",
+    "jump": "Voir le classement complet",
     "presetsTitle": "Qu’est-ce qui compte le plus pour vous ?",
-    "presetDesc": { "balanced": "Le même poids pour tout", "money": "Salaire et progression avant tout", "security": "Peu de chômage, forte demande", "futureProof": "Difficile à automatiser par l’IA", "lowStress": "Équilibre vie pro/privée et flexibilité", "fastStart": "Qualification rapide et bon marché" },
+    "presetDesc": {
+      "balanced": "Le même poids pour tout",
+      "money": "Salaire et progression avant tout",
+      "security": "Peu de chômage, forte demande",
+      "futureProof": "Difficile à automatiser par l’IA",
+      "lowStress": "Équilibre vie pro/privée et flexibilité",
+      "fastStart": "Qualification rapide et bon marché"
+    },
     "topTitle": "Meilleurs choix selon vos priorités",
-    "top": { "occupations": "Métiers", "apprenticeships": "Apprentissages", "higherVet": "Formation professionnelle supérieure (ES, BF, DF)", "degrees": "Diplômes des hautes écoles" },
+    "top": {
+      "occupations": "Métiers",
+      "apprenticeships": "Apprentissages",
+      "higherVet": "Formation professionnelle supérieure (ES, BF, DF)",
+      "degrees": "Diplômes des hautes écoles"
+    },
     "startTitle": "D’où partez-vous ?",
     "start": {
-      "afterSchool": { "title": "Après la scolarité obligatoire", "desc": "Apprentissage, gymnase, école de culture générale ou entrée directe" },
-      "afterApprenticeship": { "title": "Après un apprentissage", "desc": "Maturité professionnelle, ES, examens professionnels, bachelor HES" },
-      "afterMatura": { "title": "Après la maturité", "desc": "Les 128 filières universitaires, EPF, HES et HEP avec salaire et chômage" },
-      "afterDegree": { "title": "Après un diplôme", "desc": "Master HES ou doctorat" }
+      "afterSchool": {
+        "title": "Après la scolarité obligatoire",
+        "desc": "Apprentissage, gymnase, école de culture générale ou entrée directe"
+      },
+      "afterApprenticeship": {
+        "title": "Après un apprentissage",
+        "desc": "Maturité professionnelle, ES, examens professionnels, bachelor HES"
+      },
+      "afterMatura": {
+        "title": "Après la maturité",
+        "desc": "Les 128 filières universitaires, EPF, HES et HEP avec salaire et chômage"
+      },
+      "afterDegree": {
+        "title": "Après un diplôme",
+        "desc": "Master HES ou doctorat"
+      }
     },
-    "exploreTitle": "Classement complet", "typeFilter": "Filtrer par type de qualification",
-    "types": { "NONE": "Entrée directe, sans qualification", "GYM": "Gymnase (maturité gymnasiale)", "FMS": "École de culture générale", "EBA": "Apprentissage de 2 ans (AFP)", "EFZ": "Apprentissage de 3–4 ans (CFC)", "BM": "Maturité professionnelle", "BP": "Examen professionnel (brevet fédéral)", "HFP": "Examen professionnel supérieur (diplôme fédéral)", "HF": "École supérieure (ES)", "FH-BSc": "Bachelor, haute école spécialisée (HES)", "FH-MSc": "Master, haute école spécialisée (HES)", "UH-BSc": "Bachelor, université", "UH-MSc": "Master, université", "ETH-MSc": "Master, EPF", "UH-MMed": "Médecine (master)", "DR": "Doctorat" },
-    "leadsTo": "Mène à", "facts": { "pay": "Salaire typique / mois", "years": "Années jusqu’au diplôme", "unemp": "Chômage" }
+    "exploreTitle": "Classement complet",
+    "typeFilter": "Filtrer par type de qualification",
+    "types": {
+      "NONE": "Entrée directe, sans qualification",
+      "GYM": "Gymnase (maturité gymnasiale)",
+      "FMS": "École de culture générale",
+      "EBA": "Apprentissage de 2 ans (AFP)",
+      "EFZ": "Apprentissage de 3–4 ans (CFC)",
+      "BM": "Maturité professionnelle",
+      "BP": "Examen professionnel (brevet fédéral)",
+      "HFP": "Examen professionnel supérieur (diplôme fédéral)",
+      "HF": "École supérieure (ES)",
+      "FH-BSc": "Bachelor, haute école spécialisée (HES)",
+      "FH-MSc": "Master, haute école spécialisée (HES)",
+      "UH-BSc": "Bachelor, université",
+      "UH-MSc": "Master, université",
+      "ETH-MSc": "Master, EPF",
+      "UH-MMed": "Médecine (master)",
+      "DR": "Doctorat"
+    },
+    "leadsTo": "Mène à",
+    "facts": {
+      "pay": "Salaire typique / mois",
+      "years": "Années jusqu’au diplôme",
+      "unemp": "Chômage"
+    },
+    "finderCta": "Pas encore sûr·e ? Essaie le test d’orientation en 1 minute"
   },
   "matura": {
-    "eyebrow": "Après la maturité", "title": "Toutes les filières d’études en Suisse, comparées",
+    "eyebrow": "Après la maturité",
+    "title": "Toutes les filières d’études en Suisse, comparées",
     "intro": "Tous les bachelors et masters des universités, des EPF, des hautes écoles spécialisées (HES) et des hautes écoles pédagogiques (HEP) : où les étudier, admission, salaire 1 et 5 ans après le diplôme, chômage et abandon. Chaque chiffre combine la statistique officielle de l’OFS sur les diplômé·e·s avec notre propre estimation par filière — les deux sont affichées.",
-    "countProgrammes": "filières", "countInstitutions": "hautes écoles", "routesTitle": "Quatre voies après la maturité",
+    "countProgrammes": "filières",
+    "countInstitutions": "hautes écoles",
+    "routesTitle": "Quatre voies après la maturité",
     "routes": {
-      "uh": { "title": "Université / EPF", "desc": "Admission libre avec une maturité gymnasiale. Bachelor 3 ans + master 1,5–2 ans ; le master est le diplôme habituel. Les EPF sélectionnent par l’examen de première année." },
-      "fh": { "title": "Haute école spécialisée (HES)", "desc": "Bachelor orienté pratique en 3 ans. Avec une maturité gymnasiale, il faut d’abord environ une année d’expérience dans le domaine (écoles d’art : dossier/examen d’aptitude)." },
-      "ph": { "title": "Haute école pédagogique (HEP)", "desc": "Admission directe. Préscolaire/primaire 3 ans, secondaire I 4,5 ans. Forte pénurie d’enseignant·e·s dans la plupart des cantons." },
-      "med": { "title": "Médecine (numerus clausus)", "desc": "Médecine humaine, dentaire, vétérinaire et chiropratique : test d’aptitude EMS en Suisse alémanique, sélection après la 1re année à Genève et Lausanne." }
+      "uh": {
+        "title": "Université / EPF",
+        "desc": "Admission libre avec une maturité gymnasiale. Bachelor 3 ans + master 1,5–2 ans ; le master est le diplôme habituel. Les EPF sélectionnent par l’examen de première année."
+      },
+      "fh": {
+        "title": "Haute école spécialisée (HES)",
+        "desc": "Bachelor orienté pratique en 3 ans. Avec une maturité gymnasiale, il faut d’abord environ une année d’expérience dans le domaine (écoles d’art : dossier/examen d’aptitude)."
+      },
+      "ph": {
+        "title": "Haute école pédagogique (HEP)",
+        "desc": "Admission directe. Préscolaire/primaire 3 ans, secondaire I 4,5 ans. Forte pénurie d’enseignant·e·s dans la plupart des cantons."
+      },
+      "med": {
+        "title": "Médecine (numerus clausus)",
+        "desc": "Médecine humaine, dentaire, vétérinaire et chiropratique : test d’aptitude EMS en Suisse alémanique, sélection après la 1re année à Genève et Lausanne."
+      }
     },
     "gapYear": "Pas encore sûr·e ? Une année intermédiaire, le service militaire/civil ou travailler d’abord sont fréquents.",
     "gapYearLink": "Voir le score pour entrer dans la vie active avec la maturité seule →",
-    "listTitle": "Toutes les filières", "listHelp": "Évaluées selon vos pondérations (à ajuster dans la colonne des filtres). Cliquez sur un nom pour le détail et les sources.",
-    "search": "Recherche", "searchPlaceholder": "p. ex. médecine, informatique, HES-SO …", "field": "Domaine", "institution": "Haute école", "admission": "Admission", "sort": "Trier par", "all": "Tous",
-    "sorts": { "field": "Domaine", "score": "Score", "payMid": "Salaire après 5 ans", "payEntry": "Salaire de départ", "unemployment": "Chômage le plus bas", "nonCompletion": "Abandon le plus bas", "years": "Plus courte", "institutions": "Le plus de hautes écoles" },
-    "typeFilter": "Type de haute école", "types": { "ETH": "EPF", "UH": "Université", "FH": "Haute école spécialisée", "PH": "Haute école pédagogique" },
+    "listTitle": "Toutes les filières",
+    "listHelp": "Évaluées selon vos pondérations (à ajuster dans la colonne des filtres). Cliquez sur un nom pour le détail et les sources.",
+    "search": "Recherche",
+    "searchPlaceholder": "p. ex. médecine, informatique, HES-SO …",
+    "field": "Domaine",
+    "institution": "Haute école",
+    "admission": "Admission",
+    "sort": "Trier par",
+    "all": "Tous",
+    "sorts": {
+      "field": "Domaine",
+      "score": "Score",
+      "payMid": "Salaire après 5 ans",
+      "payEntry": "Salaire de départ",
+      "unemployment": "Chômage le plus bas",
+      "nonCompletion": "Abandon le plus bas",
+      "years": "Plus courte",
+      "institutions": "Le plus de hautes écoles"
+    },
+    "typeFilter": "Type de haute école",
+    "types": {
+      "ETH": "EPF",
+      "UH": "Université",
+      "FH": "Haute école spécialisée",
+      "PH": "Haute école pédagogique"
+    },
     "hideMaster": "Masquer les filières de master uniquement",
     "results": "{count, plural, =0 {Aucune filière} one {# filière} other {# filières}}",
     "legend": "Grand chiffre = valeur utilisée pour le score (statistique officielle combinée avec notre estimation). En petit : statistique OFS · propre estimation. Salaire brut par mois (annuel ÷ 12), plein temps.",
     "noResults": "Aucune filière ne correspond à ces filtres.",
-    "adm": { "open": "Admission libre", "ems": "Numerus clausus", "selection": "Examen d’aptitude", "work": "1 an d’expérience" },
-    "masterOnly": "Master uniquement", "yearsTo": "{years} ans après la maturité jusqu’au diplôme habituel",
-    "payEntry": "Salaire après 1 an", "payMid": "Salaire après 5 ans", "unemployment": "Chômage", "dropout": "Abandon", "stat": "OFS", "est": "propre", "noStat": "pas de statistique",
-    "offeredAt": "Proposé à", "leadsTo": "Mène à", "scoreLabel": "Score {score} sur 100", "institutionsTitle": "Universités et hautes écoles",
+    "adm": {
+      "open": "Admission libre",
+      "ems": "Numerus clausus",
+      "selection": "Examen d’aptitude",
+      "work": "1 an d’expérience"
+    },
+    "masterOnly": "Master uniquement",
+    "yearsTo": "{years} ans après la maturité jusqu’au diplôme habituel",
+    "payEntry": "Salaire après 1 an",
+    "payMid": "Salaire après 5 ans",
+    "unemployment": "Chômage",
+    "dropout": "Abandon",
+    "stat": "OFS",
+    "est": "propre",
+    "noStat": "pas de statistique",
+    "offeredAt": "Proposé à",
+    "leadsTo": "Mène à",
+    "scoreLabel": "Score {score} sur 100",
+    "institutionsTitle": "Universités et hautes écoles",
     "institutionsHelp": "Universités cantonales, domaine des EPF, hautes écoles spécialisées et d’art, hautes écoles pédagogiques. Cliquez sur un nombre pour filtrer la liste.",
-    "type": "Type", "location": "Lieu", "languages": "Langues", "programmesCol": "Filières", "showProgrammesOf": "filières à {name}",
-    "catalogueSource": "Listes établies à partir des sites des hautes écoles et de", "methodLink": "Comment les estimations sont faites",
-    "strong": "particulièrement forte dans ce domaine", "atInstitution": "À {name}", "compareInstitutions": "Comparer les {count} hautes écoles", "why": "Pourquoi",
-    "premium": "prime de réputation +{pct} %", "region": "Région", "regionPay": "niveau salarial régional {pct} %",
+    "type": "Type",
+    "location": "Lieu",
+    "languages": "Langues",
+    "programmesCol": "Filières",
+    "showProgrammesOf": "filières à {name}",
+    "catalogueSource": "Listes établies à partir des sites des hautes écoles et de",
+    "methodLink": "Comment les estimations sont faites",
+    "strong": "particulièrement forte dans ce domaine",
+    "atInstitution": "À {name}",
+    "compareInstitutions": "Comparer les {count} hautes écoles",
+    "why": "Pourquoi",
+    "premium": "prime de réputation +{pct} %",
+    "region": "Région",
+    "regionPay": "niveau salarial régional {pct} %",
     "institutionNote": "Les écarts entre hautes écoles sont nos estimations : une prime de réputation là où les employeurs privilégient clairement une haute école dans ce domaine, plus le niveau salarial régional où ses diplômé·e·s travaillent généralement (demi-poids pour les universitaires, plus mobiles). Ils ne modifient pas le score, qui est calculé par domaine. ★ = particulièrement forte dans ce domaine.",
-    "filtersTitle": "Filtres", "reset": "Réinitialiser", "resetAll": "Effacer tous les filtres", "any": "Tous",
+    "filtersTitle": "Filtres",
+    "reset": "Réinitialiser",
+    "resetAll": "Effacer tous les filtres",
+    "any": "Tous",
     "whereHelp": "Où étudier — ces filtres portent sur les hautes écoles qui proposent une filière ; les salaires se rapportent alors à ces hautes écoles.",
-    "regions": { "zurich": "Zurich", "lemanic": "Région lémanique (VD, GE, VS)", "mittelland": "Espace Mittelland (BE, FR, NE, SO, JU)", "northwest": "Suisse du Nord-Ouest (BS, BL, AG)", "central": "Suisse centrale (LU, ZG, SZ)", "east": "Suisse orientale (SG, TG, GR, SH)", "ticino": "Tessin", "online": "Enseignement à distance" },
-    "teachingLanguage": "Langue d’enseignement", "langs": { "de": "Allemand", "fr": "Français", "it": "Italien", "en": "Anglais" },
-    "strongOnly": "Seulement les hautes écoles particulièrement fortes dans le domaine", "maxYears": "Durée max.", "upToYears": "≤ {n} ans",
-    "minPay": "Salaire min. après 5 ans", "maxUnemp": "Chômage max.", "maxDrop": "Abandon max.", "activeFilters": "Filtres actifs", "removeFilter": "retirer le filtre",
-    "payAtMatching": "les filtres et le tri par salaire utilisent les hautes écoles correspondantes", "atMatching": "Dans les {count} hautes écoles correspondantes",
-    "weightsTitle": "Ajuster vos pondérations", "weightsHelp": "Modifie le score de toutes les filières (mêmes pondérations que la page de classement)."
+    "regions": {
+      "zurich": "Zurich",
+      "lemanic": "Région lémanique (VD, GE, VS)",
+      "mittelland": "Espace Mittelland (BE, FR, NE, SO, JU)",
+      "northwest": "Suisse du Nord-Ouest (BS, BL, AG)",
+      "central": "Suisse centrale (LU, ZG, SZ)",
+      "east": "Suisse orientale (SG, TG, GR, SH)",
+      "ticino": "Tessin",
+      "online": "Enseignement à distance"
+    },
+    "teachingLanguage": "Langue d’enseignement",
+    "langs": {
+      "de": "Allemand",
+      "fr": "Français",
+      "it": "Italien",
+      "en": "Anglais"
+    },
+    "strongOnly": "Seulement les hautes écoles particulièrement fortes dans le domaine",
+    "maxYears": "Durée max.",
+    "upToYears": "≤ {n} ans",
+    "minPay": "Salaire min. après 5 ans",
+    "maxUnemp": "Chômage max.",
+    "maxDrop": "Abandon max.",
+    "activeFilters": "Filtres actifs",
+    "removeFilter": "retirer le filtre",
+    "payAtMatching": "les filtres et le tri par salaire utilisent les hautes écoles correspondantes",
+    "atMatching": "Dans les {count} hautes écoles correspondantes",
+    "weightsTitle": "Ajuster vos pondérations",
+    "weightsHelp": "Modifie le score de toutes les filières (mêmes pondérations que la page de classement)."
   },
-  "sort": { "label": "Trier par", "overall": "Global", "facts": "Chiffres clés", "dimensions": "Critère unique (score 0–100)", "score": "Votre score", "pay": "Salaire", "unemployment": "Chômage le plus bas", "years": "Formation la plus courte", "name": "Nom (A–Z)", "descending": "Décroissant — cliquer pour croissant", "ascending": "Croissant — cliquer pour décroissant", "bestFirst": "Les meilleurs d’abord", "worstFirst": "Ordre inversé" },
-  "seo": { "occTitle": "{name} : salaire, sécurité de l’emploi et perspectives en Suisse", "eduTitle": "{name} : salaire, débouchés et perspectives en Suisse", "occDesc": "{name} en Suisse, évalué sur 12 critères avec des données officielles de l’OFS et du SECO.", "eduDesc": "{name} en Suisse : où cela mène, évalué sur 12 critères avec des données officielles de l’OFS et du SECO.", "factPay": "Salaire typique CHF {pay}/mois", "factUnemp": "chômage {pct} %", "factYears": "{years} ans de formation" }
+  "sort": {
+    "label": "Trier par",
+    "overall": "Global",
+    "facts": "Chiffres clés",
+    "dimensions": "Critère unique (score 0–100)",
+    "score": "Votre score",
+    "pay": "Salaire",
+    "unemployment": "Chômage le plus bas",
+    "years": "Formation la plus courte",
+    "name": "Nom (A–Z)",
+    "descending": "Décroissant — cliquer pour croissant",
+    "ascending": "Croissant — cliquer pour décroissant",
+    "bestFirst": "Les meilleurs d’abord",
+    "worstFirst": "Ordre inversé"
+  },
+  "seo": {
+    "occTitle": "{name} : salaire, sécurité de l’emploi et perspectives en Suisse",
+    "eduTitle": "{name} : salaire, débouchés et perspectives en Suisse",
+    "occDesc": "{name} en Suisse, évalué sur 12 critères avec des données officielles de l’OFS et du SECO.",
+    "eduDesc": "{name} en Suisse : où cela mène, évalué sur 12 critères avec des données officielles de l’OFS et du SECO.",
+    "factPay": "Salaire typique CHF {pay}/mois",
+    "factUnemp": "chômage {pct} %",
+    "factYears": "{years} ans de formation"
+  },
+  "finder": {
+    "eyebrow": "Trouver mon métier",
+    "title": "Quel métier te correspond ?",
+    "intro": "Trois questions rapides : ce que tu aimes faire, ce qui compte le plus pour toi et où tu en es. Tu obtiens des métiers qui correspondent à tes intérêts – évalués avec des données officielles suisses – et les formations qui y mènent.",
+    "q1": "Qu’est-ce que tu aimes faire ?",
+    "q1Help": "Choisis tout ce qui te ressemble – plus tu es honnête, meilleur est le résultat.",
+    "q2": "Qu’est-ce qui compte le plus pour toi ?",
+    "q2Help": "Choisis-en jusqu’à {max}. Ils comptent trois fois plus que le reste.",
+    "q3": "Où en es-tu ?",
+    "changing": "Reconversion",
+    "results": "Tes résultats",
+    "empty": "Choisis au moins une activité ci-dessus pour voir les métiers correspondants.",
+    "profile": "Ton profil d’intérêts",
+    "profileText": "Tu penches surtout vers {a} et {b}.",
+    "level": "niveau {n} sur 2",
+    "topJobs": "Métiers qui te correspondent",
+    "matchHelp": "Correspondance = 60 % intérêts + 40 % score selon tes priorités. La pastille colorée est le score.",
+    "match": "corresp.",
+    "fit": "Correspondance d’intérêts {n} %",
+    "topPaths": "Formations à partir de ta situation",
+    "maturaLink": "Comparer en détail toutes les filières universitaires, HES et HEP",
+    "openRanking": "Ouvrir le classement avec ces priorités",
+    "restart": "Recommencer",
+    "scoreLabel": "Score {n} sur 100",
+    "caveat": "Les profils d’intérêts par métier sont nos estimations selon le modèle RIASEC utilisé en orientation ; ils décrivent des activités typiques, pas chaque poste. Un·e conseiller·ère en orientation peut faire un test d’intérêts complet avec toi (orientation.ch).",
+    "act": {
+      "r1": "Construire ou réparer des choses de mes mains",
+      "r2": "Travailler en plein air ou avec des machines et des véhicules",
+      "i1": "Comprendre comment les choses fonctionnent, faire des expériences",
+      "i2": "Résoudre des énigmes, faire des maths ou analyser des données",
+      "a1": "Créer, dessiner, écrire ou faire de la musique",
+      "a2": "Imaginer des idées et des concepts originaux",
+      "s1": "Aider, soigner ou enseigner",
+      "s2": "Écouter les gens et les conseiller",
+      "e1": "Diriger une équipe ou organiser des événements",
+      "e2": "Convaincre, vendre, négocier",
+      "c1": "Garder les choses en ordre et travailler avec précision",
+      "c2": "Travailler avec des chiffres, des listes et des logiciels de bureau"
+    },
+    "type": {
+      "R": {
+        "name": "Pratique",
+        "desc": "manuel, technique, en plein air"
+      },
+      "I": {
+        "name": "Investigateur",
+        "desc": "analyser, rechercher"
+      },
+      "A": {
+        "name": "Artistique",
+        "desc": "créatif, expressif"
+      },
+      "S": {
+        "name": "Social",
+        "desc": "aider, enseigner, accompagner"
+      },
+      "E": {
+        "name": "Entreprenant",
+        "desc": "diriger, vendre, convaincre"
+      },
+      "C": {
+        "name": "Organisé",
+        "desc": "organiser, précis, structuré"
+      }
+    }
+  }
 }

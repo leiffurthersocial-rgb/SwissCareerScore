@@ -532,6 +532,26 @@ bachelor for most FH programmes, and the master where the profession requires it
 music, conservation, osteopathy). It excludes later specialist training such as FMH or the bar
 exam, which the notes mention.
 
+## 16. Career finder
+
+The career finder asks for activities the person enjoys (two per Holland/RIASEC interest type:
+Realistic, Investigative, Artistic, Social, Enterprising, Conventional), up to three priorities and
+the current stage.
+
+- **Interest profile per occupation:** a two-letter RIASEC code (primary, secondary) per CH-ISCO-19
+  occupation type, assigned by the project from the occupation classification
+  ([`src/lib/interests.ts`](../src/lib/interests.ts)). It describes typical work, not every job.
+- **Interest fit (0–100):** the user's level on the occupation's primary type counts fully, the
+  secondary type half; levels are scaled so the user's strongest type = 1.
+- **Priorities:** the chosen dimensions get three times the weight of all others, then the normal
+  scoring model runs.
+- **Match:** 60 % interest fit + 40 % score.
+- **Training paths:** paths for the chosen stage are matched through the best-fitting occupation
+  they lead to.
+
+This is a structured starting point, not a validated psychometric test. Swiss career counselling
+(berufsberatung.ch) offers full interest inventories.
+
 ## References
 
 - Acemoglu, D. & Autor, D. (2011). Skills, tasks and technologies. *Handbook of Labor Economics* 4B.

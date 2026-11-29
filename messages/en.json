@@ -11,7 +11,10 @@
     "methodology": "Methodology",
     "menu": "Main navigation",
     "matura": "After the Matura",
-    "maturaShort": "After Matura"
+    "maturaShort": "After Matura",
+    "finder": "Career finder",
+    "finderShort": "Finder",
+    "methodologyShort": "Method"
   },
   "disclaimer": {
     "short": "Decision support, not career advice.",
@@ -393,7 +396,8 @@
       "pay": "Typical pay / month",
       "years": "Years to qualify",
       "unemp": "Unemployment"
-    }
+    },
+    "finderCta": "Not sure yet? Try the 1-minute career finder"
   },
   "matura": {
     "eyebrow": "After the Matura",
@@ -545,5 +549,71 @@
     "factPay": "Typical pay CHF {pay}/month",
     "factUnemp": "unemployment {pct} %",
     "factYears": "{years} years to qualify"
+  },
+  "finder": {
+    "eyebrow": "Career finder",
+    "title": "Which job fits you?",
+    "intro": "Three quick questions: what you enjoy, what matters most to you and where you are now. You get occupations that match your interests, scored with official Swiss data, and the training paths that lead there.",
+    "q1": "What do you enjoy doing?",
+    "q1Help": "Pick everything that sounds like you — the more honest, the better the result.",
+    "q2": "What matters most to you?",
+    "q2Help": "Choose up to {max}. They count three times as much as everything else.",
+    "q3": "Where are you now?",
+    "changing": "Changing career",
+    "results": "Your results",
+    "empty": "Pick at least one activity above to see matching jobs.",
+    "profile": "Your interest profile",
+    "profileText": "You lean most towards {a} and {b}.",
+    "level": "level {n} of 2",
+    "topJobs": "Occupations that match you",
+    "matchHelp": "Match = 60 % interest fit + 40 % score with your priorities. The coloured badge is the score.",
+    "match": "match",
+    "fit": "Interest fit {n} %",
+    "topPaths": "Training paths from where you are now",
+    "maturaLink": "Compare all university, FH and PH programmes in detail",
+    "openRanking": "Open the full ranking with these priorities",
+    "restart": "Start over",
+    "scoreLabel": "Score {n} of 100",
+    "caveat": "Interest profiles per occupation are our estimates based on the RIASEC model used in career counselling; they describe typical work, not every job. A career counsellor can do a full interest test with you (berufsberatung.ch).",
+    "act": {
+      "r1": "Building or repairing things with my hands",
+      "r2": "Working outdoors or with machines and vehicles",
+      "i1": "Figuring out how things work, doing experiments",
+      "i2": "Solving puzzles, maths or analysing data",
+      "a1": "Designing, drawing, writing or making music",
+      "a2": "Coming up with original ideas and concepts",
+      "s1": "Helping, caring for or teaching people",
+      "s2": "Listening to people and giving advice",
+      "e1": "Leading a team or organising events",
+      "e2": "Convincing people, selling, negotiating",
+      "c1": "Keeping things organised and accurate",
+      "c2": "Working with numbers, lists and office software"
+    },
+    "type": {
+      "R": {
+        "name": "Hands-on",
+        "desc": "practical, technical, outdoors"
+      },
+      "I": {
+        "name": "Investigative",
+        "desc": "analysing, researching"
+      },
+      "A": {
+        "name": "Artistic",
+        "desc": "creative, expressive"
+      },
+      "S": {
+        "name": "Social",
+        "desc": "helping, teaching, caring"
+      },
+      "E": {
+        "name": "Enterprising",
+        "desc": "leading, selling, persuading"
+      },
+      "C": {
+        "name": "Conventional",
+        "desc": "organising, precise, structured"
+      }
+    }
   }
 }

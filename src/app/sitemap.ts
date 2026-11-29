@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...page("", 1),
     ...page("/after-matura", 0.9),
+    ...page("/career-finder", 0.9),
     ...page("/methodology", 0.5),
     ...entities.flatMap((e) => page(`/entity/${e.id}`, e.kind === "occupation" ? 0.7 : 0.6)),
   ];

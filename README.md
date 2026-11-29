@@ -17,6 +17,9 @@ UH/ETH — across up to 13 dimensions, with **fully adjustable weights**.
   74 university/ETH programmes, 5 doctorates, and a "no qualification"
   baseline. Where a statistic does not exist the value is shown as missing; where we had to estimate
   (rubrics, AI task profiles, sector or code assignments), the entry says so.
+- **Career finder:** a one-minute interest quiz (RIASEC) plus priorities and current stage →
+  matching occupations and the training paths into them, scored with the same data.
+- **Four languages:** English, German, French and Italian.
 - **After the Matura:** every university, ETH, FH and PH study path (128 programmes, 40
   institutions) with where to study it, admission, pay after 1 and 5 years, unemployment and
   drop-out — official BFS figures blended with own programme-level estimates, both shown.

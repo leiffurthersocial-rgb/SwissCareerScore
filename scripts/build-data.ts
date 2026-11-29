@@ -16,6 +16,7 @@ import type { CoreDataset, CoreEntity, Dataset, DatasetDatapoint, DatasetEntity,
 import { EntityFile, type Confidence, type MatchLevel } from "../src/lib/schema";
 import { correlationMatrix } from "../src/lib/scoring/correlation";
 import { percentileRanks } from "../src/lib/scoring/normalize";
+import { riasecFor } from "../src/lib/interests";
 import { DAM, ASSETS, BFS_ASSET_PAGE } from "./ingest/bfs-dam";
 import { LSE_EDU_URL, LSE_URL, METHODOLOGY_URL, SECO_STATS_URL, SECO_STMP_URL, SOURCES } from "./sources";
 
@@ -665,7 +666,7 @@ const core: CoreDataset = {
     languageRegions: e.languageRegions,
     leadsTo: e.leadsTo,
     trainedVia: e.trainedVia,
-    ...(e.careers ? { careers: e.careers, nextSteps: e.nextSteps } : { entryPaths: e.entryPaths }),
+    ...(e.careers ? { careers: e.careers, nextSteps: e.nextSteps } : { entryPaths: e.entryPaths, ri: riasecFor(e.codes.chIsco19) ?? undefined }),
     m: Object.fromEntries(
       Object.entries(e.metrics).map(([k, v]) => [k, [v!.raw, C[v!.confidence], v!.matchLevel]]),
     ) as CoreEntity["m"],

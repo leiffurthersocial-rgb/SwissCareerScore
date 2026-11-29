@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const pages = ["/en", "/de", "/en/entity/edu-fh-pflege", "/en/compare?c=occ-koch~occ-arzt", "/en/methodology", "/de/after-matura", "/fr", "/it/after-matura"];
+const pages = ["/en", "/de", "/en/entity/edu-fh-pflege", "/en/compare?c=occ-koch~occ-arzt", "/en/methodology", "/de/after-matura", "/fr", "/it/after-matura", "/en/career-finder?ca=s1.s2.i1&cp=stability"];
 
 for (const scheme of ["light", "dark"] as const) {
   for (const path of pages) {

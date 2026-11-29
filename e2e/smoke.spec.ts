@@ -104,3 +104,22 @@ test("French and Italian are translated", async ({ page }) => {
   await page.goto("/it/after-matura");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Tutti i percorsi di studio");
 });
+
+test("career finder: interests and priorities produce matching jobs and paths, kept in the URL", async ({ page }) => {
+  await page.goto("/en/career-finder");
+  await expect(page.getByText("Pick at least one activity")).toBeVisible();
+  await page.getByRole("button", { name: "Helping, caring for or teaching people" }).click();
+  await page.getByRole("button", { name: "Listening to people and giving advice" }).click();
+  await page.getByRole("button", { name: "Job stability", exact: true }).click();
+  await expect(page).toHaveURL(/ca=s1\.s2/);
+  await expect(page).toHaveURL(/cp=stability/);
+  await expect(page.getByText(/You lean most towards Social/)).toBeVisible();
+  const jobs = page.locator("ol").first().locator("li");
+  await expect(jobs).toHaveCount(12);
+  await expect(jobs.first().getByText("Social")).toBeVisible();
+  await page.getByRole("radio", { name: "After the Matura" }).click();
+  await expect(page).toHaveURL(/cs=afterMatura/);
+  await expect(page.getByRole("link", { name: /Compare all university, FH and PH programmes/ })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Helping, caring for or teaching people" })).toHaveAttribute("aria-pressed", "true");
+});

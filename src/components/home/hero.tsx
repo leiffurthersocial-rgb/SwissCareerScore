@@ -1,5 +1,5 @@
 "use client";
-import { ArrowRight, Search } from "lucide-react";
+import { ArrowRight, Compass, Search } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useId, useMemo, useState } from "react";
 import { Link } from "@/i18n/navigation";
@@ -23,7 +23,11 @@ export function Hero({ queryString }: { queryString: string }) {
   const [q, setQ] = useState("");
   const listId = useId();
   const index = useMemo(
-    () => entities.map((e) => ({ e, hay: normalize([e.name.en, e.name.de, e.name.fr, e.name.it].filter(Boolean).join(" ")) })),
+    () =>
+      entities.map((e) => ({
+        e,
+        hay: normalize([e.name.en, e.name.de, e.name.fr, e.name.it].filter(Boolean).join(" ")),
+      })),
     [],
   );
   const hits: CoreEntity[] = useMemo(() => {
@@ -39,16 +43,19 @@ export function Hero({ queryString }: { queryString: string }) {
   const qs = queryString ? `?${queryString}` : "";
 
   return (
-    <section className="relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-[var(--hero-from)] to-[var(--hero-to)] px-5 py-8 sm:px-10 sm:py-12">
-      <p className="mb-2 text-sm font-medium text-primary">{t("eyebrow")}</p>
+    <section className="border-border relative overflow-hidden rounded-2xl border bg-gradient-to-br from-[var(--hero-from)] to-[var(--hero-to)] px-5 py-8 sm:px-10 sm:py-12">
+      <p className="text-primary mb-2 text-sm font-medium">{t("eyebrow")}</p>
       <h1 className="max-w-3xl text-3xl font-bold tracking-tight sm:text-5xl">{t("title")}</h1>
-      <p className="mt-3 max-w-2xl text-base text-muted-foreground sm:text-lg">{t("subtitle")}</p>
+      <p className="text-muted-foreground mt-3 max-w-2xl text-base sm:text-lg">{t("subtitle")}</p>
 
       <div className="relative mt-6 max-w-xl">
         <label htmlFor="hero-search" className="sr-only">
           {t("searchLabel")}
         </label>
-        <Search className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted-foreground" aria-hidden />
+        <Search
+          className="text-muted-foreground pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2"
+          aria-hidden
+        />
         <input
           id="hero-search"
           type="search"
@@ -57,15 +64,24 @@ export function Hero({ queryString }: { queryString: string }) {
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder={t("searchPlaceholder")}
-          className="w-full rounded-xl border border-border bg-card py-3.5 pr-4 pl-12 text-base shadow-sm"
+          className="border-border bg-card w-full rounded-xl border py-3.5 pr-4 pl-12 text-base shadow-sm"
         />
         {hits.length ? (
-          <ul id={listId} aria-label={t("searchLabel")} className="absolute z-20 mt-2 w-full overflow-hidden rounded-xl border border-border bg-card shadow-lg">
+          <ul
+            id={listId}
+            aria-label={t("searchLabel")}
+            className="border-border bg-card absolute z-20 mt-2 w-full overflow-hidden rounded-xl border shadow-lg"
+          >
             {hits.map((e) => (
               <li key={e.id}>
-                <Link href={`/entity/${e.id}${qs}`} className="flex items-center justify-between gap-3 px-4 py-2.5 hover:bg-muted focus-visible:bg-muted">
+                <Link
+                  href={`/entity/${e.id}${qs}`}
+                  className="hover:bg-muted focus-visible:bg-muted flex items-center justify-between gap-3 px-4 py-2.5"
+                >
                   <span className="truncate">{displayName(e, locale)}</span>
-                  <span className="shrink-0 text-xs text-muted-foreground">{e.kind === "occupation" ? tk("occupation") : e.eduType}</span>
+                  <span className="text-muted-foreground shrink-0 text-xs">
+                    {e.kind === "occupation" ? tk("occupation") : e.eduType}
+                  </span>
                 </Link>
               </li>
             ))}
@@ -77,20 +93,33 @@ export function Hero({ queryString }: { queryString: string }) {
         <div>
           <dt className="sr-only">{tk("occupations")}</dt>
           <dd>
-            <span className="text-xl font-bold">{counts.occ}</span> <span className="text-muted-foreground">{tk("occupations")}</span>
+            <span className="text-xl font-bold">{counts.occ}</span>{" "}
+            <span className="text-muted-foreground">{tk("occupations")}</span>
           </dd>
         </div>
         <div>
           <dt className="sr-only">{tk("educations")}</dt>
           <dd>
-            <span className="text-xl font-bold">{counts.edu}</span> <span className="text-muted-foreground">{tk("educations")}</span>
+            <span className="text-xl font-bold">{counts.edu}</span>{" "}
+            <span className="text-muted-foreground">{tk("educations")}</span>
           </dd>
         </div>
       </dl>
-      <p className="mt-2 text-sm text-muted-foreground">{t("sources")}</p>
-      <a href="#explore" className="mt-6 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
-        {t("jump")} <ArrowRight className="size-4" aria-hidden />
-      </a>
+      <p className="text-muted-foreground mt-2 text-sm">{t("sources")}</p>
+      <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+        <Link
+          href={`/career-finder${qs}`}
+          className="bg-primary text-primary-foreground inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold hover:opacity-90"
+        >
+          <Compass className="size-4" aria-hidden /> {t("finderCta")}
+        </Link>
+        <a
+          href="#explore"
+          className="text-primary inline-flex items-center gap-1 text-sm font-medium hover:underline"
+        >
+          {t("jump")} <ArrowRight className="size-4" aria-hidden />
+        </a>
+      </div>
     </section>
   );
 }

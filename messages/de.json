@@ -11,7 +11,10 @@
     "methodology": "Methodik",
     "menu": "Hauptnavigation",
     "matura": "Nach der Matura",
-    "maturaShort": "Nach Matura"
+    "maturaShort": "Nach Matura",
+    "finder": "Berufsfinder",
+    "finderShort": "Finder",
+    "methodologyShort": "Methodik"
   },
   "disclaimer": {
     "short": "Entscheidungshilfe, keine Berufsberatung.",
@@ -393,7 +396,8 @@
       "pay": "Typischer Lohn / Monat",
       "years": "Jahre bis Abschluss",
       "unemp": "Arbeitslosigkeit"
-    }
+    },
+    "finderCta": "Noch unsicher? Mach den 1-Minuten-Berufsfinder"
   },
   "matura": {
     "eyebrow": "Nach der Matura",
@@ -545,5 +549,71 @@
     "factPay": "Typischer Lohn CHF {pay}/Monat",
     "factUnemp": "Arbeitslosigkeit {pct} %",
     "factYears": "{years} Jahre bis zum Abschluss"
+  },
+  "finder": {
+    "eyebrow": "Berufsfinder",
+    "title": "Welcher Beruf passt zu dir?",
+    "intro": "Drei kurze Fragen: was du gerne machst, was dir am wichtigsten ist und wo du gerade stehst. Du erhältst Berufe, die zu deinen Interessen passen – bewertet mit amtlichen Schweizer Daten – und die Ausbildungen, die dorthin führen.",
+    "q1": "Was machst du gerne?",
+    "q1Help": "Wähle alles, was zu dir passt – je ehrlicher, desto besser das Ergebnis.",
+    "q2": "Was ist dir am wichtigsten?",
+    "q2Help": "Wähle bis zu {max}. Sie zählen dreimal so viel wie alles andere.",
+    "q3": "Wo stehst du gerade?",
+    "changing": "Berufswechsel",
+    "results": "Deine Ergebnisse",
+    "empty": "Wähle oben mindestens eine Tätigkeit, um passende Berufe zu sehen.",
+    "profile": "Dein Interessenprofil",
+    "profileText": "Du tendierst am stärksten zu {a} und {b}.",
+    "level": "Stufe {n} von 2",
+    "topJobs": "Berufe, die zu dir passen",
+    "matchHelp": "Passung = 60 % Interessen + 40 % Bewertung nach deinen Prioritäten. Das farbige Feld ist die Bewertung.",
+    "match": "Passung",
+    "fit": "Interessen-Passung {n} %",
+    "topPaths": "Ausbildungen ab deinem aktuellen Stand",
+    "maturaLink": "Alle Studiengänge an Uni, FH und PH im Detail vergleichen",
+    "openRanking": "Rangliste mit diesen Prioritäten öffnen",
+    "restart": "Neu beginnen",
+    "scoreLabel": "Bewertung {n} von 100",
+    "caveat": "Die Interessenprofile pro Beruf sind unsere Schätzungen nach dem RIASEC-Modell der Berufsberatung; sie beschreiben typische Tätigkeiten, nicht jede Stelle. Einen vollständigen Interessentest macht die Berufsberatung mit dir (berufsberatung.ch).",
+    "act": {
+      "r1": "Mit den Händen bauen oder reparieren",
+      "r2": "Draussen oder mit Maschinen und Fahrzeugen arbeiten",
+      "i1": "Herausfinden, wie etwas funktioniert, experimentieren",
+      "i2": "Knobeln, rechnen oder Daten auswerten",
+      "a1": "Gestalten, zeichnen, schreiben oder Musik machen",
+      "a2": "Eigene Ideen und Konzepte entwickeln",
+      "s1": "Menschen helfen, sie betreuen oder unterrichten",
+      "s2": "Zuhören und Menschen beraten",
+      "e1": "Ein Team führen oder Anlässe organisieren",
+      "e2": "Andere überzeugen, verkaufen, verhandeln",
+      "c1": "Ordnung halten und genau arbeiten",
+      "c2": "Mit Zahlen, Listen und Büroprogrammen arbeiten"
+    },
+    "type": {
+      "R": {
+        "name": "Praktisch-technisch",
+        "desc": "handwerklich, technisch, draussen"
+      },
+      "I": {
+        "name": "Forschend",
+        "desc": "analysieren, untersuchen"
+      },
+      "A": {
+        "name": "Künstlerisch",
+        "desc": "kreativ, gestaltend"
+      },
+      "S": {
+        "name": "Sozial",
+        "desc": "helfen, lehren, betreuen"
+      },
+      "E": {
+        "name": "Unternehmerisch",
+        "desc": "führen, verkaufen, überzeugen"
+      },
+      "C": {
+        "name": "Ordnend",
+        "desc": "organisieren, genau, strukturiert"
+      }
+    }
   }
 }

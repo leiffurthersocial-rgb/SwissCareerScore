@@ -94,6 +94,8 @@ export interface CoreEntity {
   careers?: string[];
   nextSteps?: string[];
   entryPaths?: string[];
+  /** RIASEC interest profile (occupations), e.g. "IR" — project estimate. */
+  ri?: string;
   /** dimension → [raw, confidence initial (m|e|x), match level] */
   m: Partial<Record<DimensionId, [number | null, "m" | "e" | "x", MatchLevel]>>;
   /** years to qualify */

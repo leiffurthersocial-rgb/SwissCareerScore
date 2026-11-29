@@ -16,8 +16,9 @@ export function SiteHeader() {
   const links = [
     { href: "/", label: t("nav.ranking") },
     { href: "/after-matura", label: t("nav.matura"), short: t("nav.maturaShort") },
+    { href: "/career-finder", label: t("nav.finder"), short: t("nav.finderShort") },
     { href: "/compare", label: t("nav.compare") },
-    { href: "/methodology", label: t("nav.methodology") },
+    { href: "/methodology", label: t("nav.methodology"), short: t("nav.methodologyShort") },
   ];
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur">
