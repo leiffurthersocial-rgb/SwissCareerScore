@@ -8,6 +8,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
+import { languageAlternates, SITE_URL } from "@/lib/site";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -16,7 +17,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "app" });
-  return { title: { default: t("title"), template: `%s · ${t("title")}` }, description: t("tagline") };
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: { default: `${t("title")} — ${t("seoTitle")}`, template: `%s · ${t("title")}` },
+    description: t("tagline"),
+    alternates: { ...languageAlternates(""), canonical: `${SITE_URL}/${locale}` },
+    openGraph: { type: "website", siteName: t("title"), locale, title: `${t("title")} — ${t("seoTitle")}`, description: t("tagline") },
+    twitter: { card: "summary", title: t("title"), description: t("tagline") },
+  };
 }
 
 export default async function LocaleLayout({ children, params }: LayoutProps<"/[locale]">) {

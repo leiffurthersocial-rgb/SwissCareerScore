@@ -2,7 +2,8 @@
   "app": {
     "title": "SwissCareerScore",
     "tagline": "Schweizer Berufe und Ausbildungswege mit offiziellen Daten vergleichen – nach Ihren eigenen Prioritäten.",
-    "skip": "Zum Inhalt springen"
+    "skip": "Zum Inhalt springen",
+    "seoTitle": "Schweizer Berufe, Lehren und Studiengänge im Vergleich"
   },
   "nav": {
     "ranking": "Rangliste",
@@ -389,7 +390,7 @@
     },
     "leadsTo": "Führt zu",
     "facts": {
-      "pay": "Medianlohn / Monat",
+      "pay": "Typischer Lohn / Monat",
       "years": "Jahre bis Abschluss",
       "unemp": "Arbeitslosigkeit"
     }
@@ -534,5 +535,14 @@
     "ascending": "Aufsteigend — klicken für absteigend",
     "bestFirst": "Beste zuerst",
     "worstFirst": "Umgekehrte Reihenfolge"
+  },
+  "seo": {
+    "occTitle": "{name}: Lohn, Jobsicherheit und Aussichten in der Schweiz",
+    "eduTitle": "{name}: Lohn, Laufbahn und Aussichten in der Schweiz",
+    "occDesc": "{name} in der Schweiz, bewertet nach 12 Kriterien mit amtlichen Daten von BFS und SECO.",
+    "eduDesc": "{name} in der Schweiz: wohin es führt, bewertet nach 12 Kriterien mit amtlichen Daten von BFS und SECO.",
+    "factPay": "Typischer Lohn CHF {pay}/Monat",
+    "factUnemp": "Arbeitslosigkeit {pct} %",
+    "factYears": "{years} Jahre bis zum Abschluss"
   }
 }

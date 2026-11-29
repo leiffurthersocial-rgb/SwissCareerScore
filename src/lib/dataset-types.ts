@@ -98,7 +98,7 @@ export interface CoreEntity {
   m: Partial<Record<DimensionId, [number | null, "m" | "e" | "x", MatchLevel]>>;
   /** years to qualify */
   y: number | null;
-  /** median mid-career pay */
+  /** typical mid-career pay (official median blended with the expert estimate) */
   p: number | null;
 }
 

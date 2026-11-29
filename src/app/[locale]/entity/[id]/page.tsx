@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { languageAlternates, SITE_URL } from "@/lib/site";
 import { Suspense } from "react";
 import { EntityView } from "@/components/entity/entity-view";
 import { routing } from "@/i18n/routing";
@@ -15,7 +16,58 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/[locale]/entity/[id]">): Promise<Metadata> {
   const { locale, id } = await params;
   const e = getEntity(id);
-  return { title: e ? displayName(e, locale) : id };
+  if (!e) return { title: id };
+  const t = await getTranslations({ locale, namespace: "seo" });
+  const name = displayName(e, locale);
+  const unemp = e.m.stability?.[0];
+  const facts = [
+    e.p !== null ? t("factPay", { pay: Math.round(e.p / 100) * 100 }) : null,
+    unemp !== null && unemp !== undefined ? t("factUnemp", { pct: unemp.toFixed(1) }) : null,
+    e.y !== null ? t("factYears", { years: e.y }) : null,
+  ].filter(Boolean);
+  const description = `${t(e.kind === "occupation" ? "occDesc" : "eduDesc", { name })} ${facts.join(" · ")}`.trim();
+  return {
+    title: t(e.kind === "occupation" ? "occTitle" : "eduTitle", { name }),
+    description,
+    alternates: { ...languageAlternates(`/entity/${id}`), canonical: `${SITE_URL}/${locale}/entity/${id}` },
+    openGraph: { title: name, description, type: "article" },
+  };
+}
+
+/** schema.org structured data: Occupation or EducationalOccupationalProgram. */
+function jsonLd(id: string, locale: string) {
+  const e = getEntity(id);
+  if (!e) return null;
+  const url = `${SITE_URL}/${locale}/entity/${id}`;
+  const name = displayName(e, locale);
+  if (e.kind === "occupation")
+    return {
+      "@context": "https://schema.org",
+      "@type": "Occupation",
+      name,
+      url,
+      occupationLocation: { "@type": "Country", name: "Switzerland" },
+      ...(e.p !== null
+        ? {
+            estimatedSalary: {
+              "@type": "MonetaryAmountDistribution",
+              name: "base",
+              currency: "CHF",
+              duration: "P1M",
+              median: Math.round(e.p),
+            },
+          }
+        : {}),
+    };
+  return {
+    "@context": "https://schema.org",
+    "@type": "EducationalOccupationalProgram",
+    name,
+    url,
+    ...(e.y !== null ? { timeToComplete: `P${Math.round(e.y * 12)}M` } : {}),
+    educationalProgramMode: "full-time",
+    occupationalCategory: e.sector,
+  };
 }
 
 export default async function EntityPage({ params }: PageProps<"/[locale]/entity/[id]">) {
@@ -23,9 +75,15 @@ export default async function EntityPage({ params }: PageProps<"/[locale]/entity
   setRequestLocale(locale);
   const detail = getEntityDetail(id);
   if (!detail) notFound();
+  const ld = jsonLd(id, locale);
   return (
-    <Suspense>
-      <EntityView detail={detail} />
-    </Suspense>
+    <>
+      {ld ? (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
+      ) : null}
+      <Suspense>
+        <EntityView detail={detail} />
+      </Suspense>
+    </>
   );
 }

@@ -2,7 +2,8 @@
   "app": {
     "title": "SwissCareerScore",
     "tagline": "Compare Swiss occupations and education paths on official data — with your own weights.",
-    "skip": "Skip to content"
+    "skip": "Skip to content",
+    "seoTitle": "Swiss careers, apprenticeships and degrees compared"
   },
   "nav": {
     "ranking": "Ranking",
@@ -389,7 +390,7 @@
     },
     "leadsTo": "Leads to",
     "facts": {
-      "pay": "Median pay / month",
+      "pay": "Typical pay / month",
       "years": "Years to qualify",
       "unemp": "Unemployment"
     }
@@ -534,5 +535,14 @@
     "ascending": "Ascending — click for descending",
     "bestFirst": "Best first",
     "worstFirst": "Reversed order"
+  },
+  "seo": {
+    "occTitle": "{name}: pay, job security and outlook in Switzerland",
+    "eduTitle": "{name}: pay, career paths and outlook in Switzerland",
+    "occDesc": "{name} in Switzerland, scored on 12 criteria with official BFS/SECO data.",
+    "eduDesc": "{name} in Switzerland: where it leads, scored on 12 criteria with official BFS/SECO data.",
+    "factPay": "Typical pay CHF {pay}/month",
+    "factUnemp": "unemployment {pct} %",
+    "factYears": "{years} years to qualify"
   }
 }

@@ -670,7 +670,11 @@ const core: CoreDataset = {
       Object.entries(e.metrics).map(([k, v]) => [k, [v!.raw, C[v!.confidence], v!.matchLevel]]),
     ) as CoreEntity["m"],
     y: e.inputs.yearsToQualify?.value ?? null,
-    p: e.inputs.payMid?.value ?? null,
+    // typical mid-career pay as used for scoring: statistic blended with the expert estimate
+    p: (() => {
+      const v = blendDp(e.inputs.payMid?.value ?? null, e.inputs.payMid, e.inputs.payMidExpert).value;
+      return v === null ? null : Math.round(v);
+    })(),
   })),
 };
 writeFileSync(path.join(ROOT, "data", "derived", "core.json"), JSON.stringify(core) + "\n");
